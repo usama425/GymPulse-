@@ -187,7 +187,7 @@ gym.Kiosk = class Kiosk {
 						<div class="gym-kiosk__message">${gym.escape(result.message || "")}</div>
 						<div class="gym-kiosk__facts">${facts.join(" · ")}</div>
 						${alerts ? `<ul class="gym-kiosk__alerts">${alerts}</ul>` : ""}
-						${m.name ? `<a class="small" href="/desk/gym-member/${encodeURIComponent(m.name)}">${__("Open member")}</a>` : ""}
+						${m.name ? `<a class="small" href="/app/gym-member/${encodeURIComponent(m.name)}">${__("Open member")}</a>` : ""}
 					</div>
 				</div>`);
 		this.beep(ok);

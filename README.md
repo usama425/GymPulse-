@@ -163,7 +163,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/GymPulse- --branch version-16
+bench get-app https://github.com/usama425/GymPulse- --branch version-15
 
 # install on any site (ERPNext is optional)
 bench --site your-site.local install-app gym_pulse
@@ -186,7 +186,7 @@ On install, GymPulse creates:
 
 ## Getting started
 
-1. Open **GymPulse** from the apps screen (the sidebar on v14), or go to `/desk/gympulse`.
+1. Open **GymPulse** from the apps screen (the sidebar on v14), or go to `/app/gympulse`.
 2. To try everything at once, open **GymPulse Settings** and click **Load Sample Data**. It builds the sample gym in the background (about a minute):
    - two branches with studios and a pool, four trainers with working hours and certificates, and eight weekly classes
    - 30 members on every kind of plan, with renewal chains, a freeze running now and one booked ahead, an upgrade done today, a renewal booked in advance, a referral reward and two online sign-ups waiting for payment

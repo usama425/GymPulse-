@@ -348,7 +348,7 @@ gym.roster_html = function (data) {
 				b.status === "Waitlisted" ? `<span class="text-muted small">#${b.waitlist_position}</span>` : "",
 			].join(" ");
 			return `<tr>
-				<td>${gym.avatar(b.member_name, b.photo, "sm")} <a href="/desk/gym-member/${encodeURIComponent(b.member)}">${gym.escape(b.member_name)}</a> ${badges}</td>
+				<td>${gym.avatar(b.member_name, b.photo, "sm")} <a href="/app/gym-member/${encodeURIComponent(b.member)}">${gym.escape(b.member_name)}</a> ${badges}</td>
 				<td>${gym.pill(b.status)}</td>
 				<td class="text-right">${actions.join(" ")}</td>
 			</tr>`;

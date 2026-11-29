@@ -70,7 +70,7 @@ gym.FrontDesk = class FrontDesk {
 				<div class="gym-panel__title">${title} <span class="gym-panel__count">${rows.length}</span></div>
 				${rows.length ? rows.join("") : `<div class="text-muted small">${empty}</div>`}
 			</div>`;
-		const link = (doctype, name, label) => `<a href="/desk/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${gym.escape(label || name)}</a>`;
+		const link = (doctype, name, label) => `<a href="/app/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${gym.escape(label || name)}</a>`;
 
 		const feed = d.recent.map(
 			(r) => `<div class="gym-feed__row">${gym.avatar(r.member_name, r.photo, "sm")}

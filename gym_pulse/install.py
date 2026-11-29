@@ -311,7 +311,7 @@ def after_install():
 	setup_settings()
 	sync_custom_fields()
 	frappe.db.commit()
-	print(_("GymPulse installed. Open /desk/gympulse to get started."))
+	print(_("GymPulse installed. Open /app/gympulse to get started."))
 
 
 def after_migrate():

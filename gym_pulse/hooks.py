@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "gym_pulse",
 		"logo": "/assets/gym_pulse/images/gympulse-logo.svg",
 		"title": "GymPulse",
-		"route": "/desk/gympulse",
+		"route": "/app/gympulse",
 		"has_permission": "gym_pulse.utils.permissions.has_app_permission",
 	}
 ]

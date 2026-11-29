@@ -17,7 +17,7 @@ def setting(fieldname, default=None):
 
 
 def settings_link() -> str:
-	return '<a href="/desk/gympulse-settings">' + _("GymPulse Settings") + "</a>"
+	return '<a href="/app/gympulse-settings">' + _("GymPulse Settings") + "</a>"
 
 
 def erpnext_installed() -> bool:
