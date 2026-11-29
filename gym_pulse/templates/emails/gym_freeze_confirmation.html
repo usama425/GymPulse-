@@ -1,0 +1,12 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2937;">
+	<h2 style="color: #2563eb; margin-bottom: 4px;">{% if ended_early %}{{ _("Welcome back!") }}{% else %}{{ _("Your membership freeze is confirmed") }}{% endif %}</h2>
+	<p>{{ _("Hi {0},").format(member.first_name or member.full_name) }}</p>
+	{% if ended_early %}
+	<p>{{ _("You're back before the end of your freeze, so the days you did not use have been given back.") }}</p>
+	{% else %}
+	<p>{{ _("Your membership is frozen from {0} to {1} ({2} days). Any classes you had booked in that time have been cancelled.").format(frappe.format(doc.from_date, "Date"), frappe.format(doc.to_date, "Date"), doc.days) }}</p>
+	{% if doc.fee %}<p>{{ _("A freeze fee of {0} has been added to your membership.").format(frappe.format(doc.fee, "Currency")) }}</p>{% endif %}
+	{% endif %}
+	<p>{{ _("Your membership now ends on {0}.").format(frappe.format(new_end, "Date")) }}</p>
+	<p style="color: #6b7280; font-size: 13px;">{{ gym.name }}{% if gym.phone %} · {{ gym.phone }}{% endif %}</p>
+</div>

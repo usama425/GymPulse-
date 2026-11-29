@@ -1,0 +1,95 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="gp-web gp-classes">
+	<h1>{{ _("Class Timetable") }}</h1>
+	<form class="gp-classes__bar" method="get">
+		{% if branches | length > 1 %}
+		<select name="branch" class="form-control" onchange="this.form.submit()">
+			<option value="">{{ _("All branches") }}</option>
+			{% for b in branches %}<option value="{{ b | e }}" {% if b == branch %}selected{% endif %}>{{ b }}</option>{% endfor %}
+		</select>
+		{% endif %}
+		<span class="gp-classes__nav">
+			{% if prev_start %}<a class="btn btn-default btn-sm" href="?start={{ prev_start }}{% if branch %}&branch={{ branch | urlencode }}{% endif %}">← {{ _("Previous") }}</a>{% endif %}
+			{% if next_start %}<a class="btn btn-default btn-sm" href="?start={{ next_start }}{% if branch %}&branch={{ branch | urlencode }}{% endif %}">{{ _("Next") }} →</a>{% endif %}
+		</span>
+	</form>
+	{% if is_guest %}<div class="gp-card gp-card--notice"><a href="/login?redirect-to=/gym-classes">{{ _("Log in") }}</a> {{ _("to book a class.") }}</div>{% endif %}
+	<p class="gp-web__muted gp-small">{{ _("Book up to {0} days ahead. Free cancellation until {1} hours before the class.").format(window_days, cutoff_hours) }}</p>
+	{% for day in days %}
+	<div class="gp-day">
+		<h3 class="gp-day__title">{{ day.label }}</h3>
+		{% if not day.sessions %}<p class="gp-web__muted">{{ _("No classes.") }}</p>{% endif %}
+		{% for s in day.sessions %}
+		{% set past = s.starts_at <= now %}
+		<div class="gp-class {% if s.status == 'Cancelled' %}gp-class--cancelled{% endif %} {% if past %}gp-class--past{% endif %}" style="--class-color: {{ s.color }}">
+			<div class="gp-class__time">{{ s.start_label }}<span>{{ s.end_label }}</span></div>
+			<div class="gp-class__info">
+				<div class="gp-class__name">{{ s.class_type }} <span class="gp-web__muted gp-small">{{ _(s.intensity or "") }}</span></div>
+				<div class="gp-web__muted gp-small">{{ s.trainer_name }} · {{ s.studio }} · {{ s.branch }}</div>
+				{% if s.notes %}<div class="gp-small">{{ s.notes }}</div>{% endif %}
+				{% if s.status == "Cancelled" %}<div class="text-danger gp-small">{{ _("Cancelled") }}{% if s.cancellation_reason %}: {{ s.cancellation_reason }}{% endif %}</div>{% endif %}
+			</div>
+			<div class="gp-class__action">
+				{% if s.status == "Scheduled" and not past %}
+					<div class="gp-small gp-web__muted">{% if s.spots_left > 0 %}{{ _("{0} places left").format(s.spots_left) }}{% else %}{{ _("Full") }}{% if s.waitlist_count %} · {{ _("{0} waiting").format(s.waitlist_count) }}{% endif %}{% endif %}</div>
+					{% if member %}
+						{% if s.my_status == "Booked" %}
+							<span class="gp-status gp-status--active">{{ _("Booked") }}</span>
+							<button class="btn btn-link btn-sm gp-cancel" data-booking="{{ s.my_booking }}">{{ _("Cancel") }}</button>
+						{% elif s.my_status == "Waitlisted" %}
+							<span class="gp-status gp-status--waitlisted">{{ _("Waitlist #{0}").format(s.my_position) }}</span>
+							<button class="btn btn-link btn-sm gp-cancel" data-booking="{{ s.my_booking }}">{{ _("Leave") }}</button>
+						{% elif s.my_status == "Attended" %}
+							<span class="gp-status gp-status--active">{{ _("Attended") }}</span>
+						{% else %}
+							<button class="btn btn-primary btn-sm gp-book" data-session="{{ s.name }}">{% if s.spots_left > 0 %}{{ _("Book") }}{% else %}{{ _("Join Waitlist") }}{% endif %}</button>
+						{% endif %}
+					{% endif %}
+				{% endif %}
+			</div>
+		</div>
+		{% endfor %}
+	</div>
+	{% endfor %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if member %}
+{%- set messages = {"booked": _("You're booked!"), "waitlisted": _("You're on the waitlist (position {0})."), "cancel": _("Cancel this booking?")} -%}
+<script>
+frappe.ready(() => {
+	const T = {{ messages | tojson }};
+	document.querySelectorAll(".gp-book").forEach((btn) =>
+		btn.addEventListener("click", () => {
+			frappe.call({
+				method: "gym_pulse.member_api.book_class",
+				type: "POST",
+				freeze: true,
+				args: { session: btn.dataset.session },
+				callback(r) {
+					if (!r.message) return;
+					frappe.msgprint(r.message.status === "Waitlisted" ? T.waitlisted.replace("{0}", r.message.position) : T.booked);
+					setTimeout(() => window.location.reload(), 1200);
+				},
+			});
+		})
+	);
+	document.querySelectorAll(".gp-cancel").forEach((btn) =>
+		btn.addEventListener("click", () => {
+			if (!window.confirm(T.cancel)) return;
+			frappe.call({
+				method: "gym_pulse.member_api.cancel_class",
+				type: "POST",
+				freeze: true,
+				args: { booking: btn.dataset.booking },
+				callback: () => window.location.reload(),
+			});
+		})
+	);
+});
+</script>
+{% endif %}
+{% endblock %}

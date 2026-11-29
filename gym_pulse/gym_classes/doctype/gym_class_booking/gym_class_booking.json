@@ -1,0 +1,277 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-10 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "session",
+  "member",
+  "member_name",
+  "column_break_1",
+  "class_type",
+  "session_date",
+  "start_time",
+  "branch",
+  "column_break_2",
+  "status",
+  "waitlist_position",
+  "membership",
+  "section_break_3",
+  "booked_on",
+  "source",
+  "promoted_on",
+  "column_break_4",
+  "cancelled_on",
+  "cancellation_note",
+  "column_break_5",
+  "attended_on",
+  "check_in",
+  "reminder_sent"
+ ],
+ "fields": [
+  {
+   "default": "GCB-.YYYY.-.######",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "GCB-.YYYY.-.######",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "session",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Class Session",
+   "options": "Gym Class Session",
+   "reqd": 1
+  },
+  {
+   "fieldname": "member",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Member",
+   "options": "Gym Member",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "member.full_name",
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Member Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "session.class_type",
+   "fieldname": "class_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Class",
+   "options": "Gym Class Type",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "session.session_date",
+   "fieldname": "session_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "session.start_time",
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "label": "Starts At",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "session.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Gym Branch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Booked",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Booked\nWaitlisted\nAttended\nNo Show\nCancelled\nLate Cancel",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.status=='Waitlisted'",
+   "fieldname": "waitlist_position",
+   "fieldtype": "Int",
+   "label": "Waitlist Position",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "membership",
+   "fieldtype": "Link",
+   "label": "Membership",
+   "no_copy": 1,
+   "options": "Gym Membership",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "History"
+  },
+  {
+   "default": "now",
+   "fieldname": "booked_on",
+   "fieldtype": "Datetime",
+   "label": "Booked On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "Front Desk",
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Booked Via",
+   "options": "Front Desk\nWebsite\nTrainer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "promoted_on",
+   "fieldtype": "Datetime",
+   "label": "Moved Up From the Waitlist",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cancelled_on",
+   "fieldtype": "Datetime",
+   "label": "Cancelled On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancellation_note",
+   "fieldtype": "Data",
+   "label": "Cancellation Note",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attended_on",
+   "fieldtype": "Datetime",
+   "label": "Attended On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_in",
+   "fieldtype": "Link",
+   "label": "Check-in",
+   "no_copy": 1,
+   "options": "Gym Check In",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reminder_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Reminder Sent",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Classes",
+ "name": "Gym Class Booking",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Front Desk",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Trainer",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "member_name",
+ "track_changes": 1
+}

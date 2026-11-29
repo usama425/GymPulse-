@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:code",
+ "creation": "2026-11-10 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "code",
+  "description",
+  "is_active",
+  "column_break_1",
+  "discount_type",
+  "discount_value",
+  "waive_joining_fee",
+  "section_break_2",
+  "valid_from",
+  "valid_until",
+  "column_break_3",
+  "max_uses",
+  "times_used",
+  "column_break_4",
+  "once_per_member",
+  "new_members_only",
+  "section_break_5",
+  "plans"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "description": "Letters and digits. Members give it at the desk or type it when joining online.",
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Percent",
+   "fieldname": "discount_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Discount",
+   "options": "Percent\nAmount",
+   "reqd": 1
+  },
+  {
+   "description": "A percent of the plan price, or an amount off it.",
+   "fieldname": "discount_value",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Value",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "waive_joining_fee",
+   "fieldtype": "Check",
+   "label": "No Joining Fee"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Limits"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From"
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valid Until"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "0 = unlimited.",
+   "fieldname": "max_uses",
+   "fieldtype": "Int",
+   "label": "Uses Allowed"
+  },
+  {
+   "fieldname": "times_used",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Times Used",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "once_per_member",
+   "fieldtype": "Check",
+   "label": "Once per Member"
+  },
+  {
+   "fieldname": "new_members_only",
+   "fieldtype": "Check",
+   "label": "New Members Only"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Empty = every plan.",
+   "fieldname": "plans",
+   "fieldtype": "Table MultiSelect",
+   "label": "Valid for Plans",
+   "options": "Gym Promo Code Plan"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Memberships",
+ "name": "Gym Promo Code",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Front Desk",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

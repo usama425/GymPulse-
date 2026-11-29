@@ -1,0 +1,22 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2937;">
+	<h2 style="color: {% if event in ('cancelled', 'class_cancelled') %}#b91c1c{% elif event == 'waitlisted' %}#ea580c{% else %}#4f46e5{% endif %}; margin-bottom: 4px;">
+		{% if event == "booked" %}{{ _("You're booked!") }}
+		{% elif event == "waitlisted" %}{{ _("You're on the waitlist") }}
+		{% elif event == "promoted" %}{{ _("A place opened up: you're in!") }}
+		{% elif event == "cancelled" %}{{ _("Your booking is cancelled") }}
+		{% elif event == "class_cancelled" %}{{ _("Class cancelled") }}
+		{% else %}{{ _("See you soon!") }}{% endif %}
+	</h2>
+	<p>{{ _("Hi {0},").format(member.first_name or member.full_name) }}</p>
+	<table style="border-collapse: collapse; width: 100%; margin: 10px 0;">
+		<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("Class") }}</td><td style="padding: 4px 0;"><b>{{ session.class_type }}</b></td></tr>
+		<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("When") }}</td><td style="padding: 4px 0;">{{ frappe.format(session.session_date, "Date") }}, {{ start }} - {{ end }}</td></tr>
+		<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("Where") }}</td><td style="padding: 4px 0;">{{ session.studio }}, {{ session.branch }}</td></tr>
+		<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("Trainer") }}</td><td style="padding: 4px 0;">{{ session.trainer_name }}</td></tr>
+	</table>
+	{% if event == "waitlisted" %}<p>{{ _("You are number {0} on the waitlist. We'll email you if a place opens up.").format(doc.waitlist_position) }}</p>{% endif %}
+	{% if event in ("booked", "promoted", "reminder") and cutoff_hours %}<p style="color: #6b7280;">{{ _("Can't make it? Cancel at least {0} hours before the class so someone else can take your place.").format(cutoff_hours) }}</p>{% endif %}
+	{% if note and event in ("cancelled", "class_cancelled") %}<p>{{ note }}</p>{% endif %}
+	<p><a href="{{ gym.portal }}" style="color: #4f46e5;">{{ _("Manage your bookings") }}</a> · <a href="{{ gym.classes }}" style="color: #4f46e5;">{{ _("Class timetable") }}</a></p>
+	<p style="color: #6b7280; font-size: 13px;">{{ gym.name }}{% if gym.phone %} · {{ gym.phone }}{% endif %}</p>
+</div>

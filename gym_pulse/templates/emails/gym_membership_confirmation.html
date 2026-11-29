@@ -1,0 +1,24 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2937;">
+	<h2 style="color: #4f46e5; margin-bottom: 4px;">
+		{% if kind == "welcome" %}{{ _("Welcome to {0}!").format(gym.name) }}
+		{% elif kind == "reserved" %}{{ _("Your membership is reserved") }}
+		{% elif kind == "renewal" or kind == "auto_renewal" %}{{ _("Your membership is renewed") }}
+		{% elif kind == "plan_change" %}{{ _("Your new plan") }}
+		{% else %}{{ _("Your membership") }}{% endif %}
+	</h2>
+	<p>{{ _("Hi {0},").format(member.first_name or member.full_name) }}</p>
+	{% if kind == "welcome" %}<p>{{ _("We're glad you're here. Here are the details of your membership:") }}</p>
+	{% elif kind == "reserved" %}<p>{{ _("Thank you for joining online. Pay at the front desk on your first visit and your membership starts right away.") }}</p>
+	{% elif kind == "auto_renewal" %}<p>{{ _("Your membership renewed automatically, so there is no break in your training.") }}</p>
+	{% elif kind == "plan_change" %}<p>{{ _("Your plan has changed. The unused part of your previous plan was credited.") }}</p>{% endif %}
+	<table style="border-collapse: collapse; width: 100%; margin: 10px 0;">
+		<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("Plan") }}</td><td style="padding: 4px 0;"><b>{{ doc.plan }}</b></td></tr>
+		<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("From") }}</td><td style="padding: 4px 0;">{{ frappe.format(doc.start_date, "Date") }}</td></tr>
+		<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("Until") }}</td><td style="padding: 4px 0;">{{ frappe.format(doc.end_date, "Date") }}</td></tr>
+		<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("Total") }}</td><td style="padding: 4px 0;">{{ frappe.format(doc.grand_total, "Currency") }}</td></tr>
+		{% if doc.outstanding_amount and doc.outstanding_amount > 0 %}<tr><td style="padding: 4px 0; color: #6b7280;">{{ _("To pay") }}</td><td style="padding: 4px 0; color: #b91c1c;"><b>{{ frappe.format(doc.outstanding_amount, "Currency") }}</b></td></tr>{% endif %}
+	</table>
+	<p>{{ _("Your membership card QR code, class bookings, freezes and renewals are in your member area:") }}</p>
+	<p><a href="{{ gym.portal }}" style="background: #4f46e5; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none; display: inline-block;">{{ _("Open My Gym") }}</a></p>
+	<p style="color: #6b7280; font-size: 13px;">{{ gym.name }}{% if gym.phone %} · {{ gym.phone }}{% endif %}{% if gym.email %} · {{ gym.email }}{% endif %}</p>
+</div>

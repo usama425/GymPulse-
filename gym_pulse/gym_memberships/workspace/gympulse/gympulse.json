@@ -1,0 +1,566 @@
+{
+ "charts": [
+  {
+   "chart_name": "Gym Daily Check-ins",
+   "label": "Gym Daily Check-ins"
+  },
+  {
+   "chart_name": "Gym Members by Plan",
+   "label": "Gym Members by Plan"
+  },
+  {
+   "chart_name": "Gym Payments Received",
+   "label": "Gym Payments Received"
+  },
+  {
+   "chart_name": "Gym Bookings by Class",
+   "label": "Gym Bookings by Class"
+  }
+ ],
+ "content": "[{\"id\": \"gpw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today</b></span>\", \"col\": 12}}, {\"id\": \"gpw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gym Members Inside\", \"col\": 3}}, {\"id\": \"gpw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gym Check-ins Today\", \"col\": 3}}, {\"id\": \"gpw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gym Classes Today\", \"col\": 3}}, {\"id\": \"gpw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gym Active Members\", \"col\": 3}}, {\"id\": \"gpw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gym New Members This Month\", \"col\": 3}}, {\"id\": \"gpw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gym Ending This Week\", \"col\": 3}}, {\"id\": \"gpw0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gym High Churn Risk\", \"col\": 3}}, {\"id\": \"gpw0000008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gym Outstanding Dues\", \"col\": 3}}, {\"id\": \"gpw0000009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"gpw0000010\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Front Desk</b></span>\", \"col\": 12}}, {\"id\": \"gpw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Front Desk\", \"col\": 4}}, {\"id\": \"gpw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Check-In Kiosk\", \"col\": 4}}, {\"id\": \"gpw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Class Timetable\", \"col\": 4}}, {\"id\": \"gpw0000014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Members\", \"col\": 4}}, {\"id\": \"gpw0000015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Memberships\", \"col\": 4}}, {\"id\": \"gpw0000016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Door QR Code\", \"col\": 4}}, {\"id\": \"gpw0000017\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"gpw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Gym Daily Check-ins\", \"col\": 8}}, {\"id\": \"gpw0000019\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Gym Members by Plan\", \"col\": 4}}, {\"id\": \"gpw0000020\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Gym Payments Received\", \"col\": 8}}, {\"id\": \"gpw0000021\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Gym Bookings by Class\", \"col\": 4}}, {\"id\": \"gpw0000022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"gpw0000023\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"gpw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Members\", \"col\": 4}}, {\"id\": \"gpw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Front Desk\", \"col\": 4}}, {\"id\": \"gpw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Classes\", \"col\": 4}}, {\"id\": \"gpw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Coaching\", \"col\": 4}}, {\"id\": \"gpw0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"gpw0000029\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-10 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "getting-started",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "GymPulse",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Members",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Member",
+   "link_count": 0,
+   "link_to": "Gym Member",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Membership",
+   "link_count": 0,
+   "link_to": "Gym Membership",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Membership Freeze",
+   "link_count": 0,
+   "link_to": "Gym Membership Freeze",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Payment",
+   "link_count": 0,
+   "link_to": "Gym Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Promo Code",
+   "link_count": 0,
+   "link_to": "Gym Promo Code",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Front Desk",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Front Desk",
+   "link_count": 0,
+   "link_to": "gym-front-desk",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Check-In Kiosk",
+   "link_count": 0,
+   "link_to": "gym-check-in-kiosk",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Door QR Code",
+   "link_count": 0,
+   "link_to": "gym-door-qr",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Check In",
+   "link_count": 0,
+   "link_to": "Gym Check In",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Classes",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Class Timetable",
+   "link_count": 0,
+   "link_to": "gym-class-timetable",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Class Session",
+   "link_count": 0,
+   "link_to": "Gym Class Session",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Class Booking",
+   "link_count": 0,
+   "link_to": "Gym Class Booking",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Class Schedule",
+   "link_count": 0,
+   "link_to": "Gym Class Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Class Type",
+   "link_count": 0,
+   "link_to": "Gym Class Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Coaching",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Trainer",
+   "link_count": 0,
+   "link_to": "Gym Trainer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym PT Subscription",
+   "link_count": 0,
+   "link_to": "Gym PT Subscription",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym PT Session",
+   "link_count": 0,
+   "link_to": "Gym PT Session",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Body Assessment",
+   "link_count": 0,
+   "link_to": "Gym Body Assessment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Workout Plan",
+   "link_count": 0,
+   "link_to": "Gym Workout Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Exercise",
+   "link_count": 0,
+   "link_to": "Gym Exercise",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym PT Package",
+   "link_count": 0,
+   "link_to": "Gym PT Package",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 9,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Membership Expiry",
+   "link_count": 0,
+   "link_to": "Gym Membership Expiry",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Membership Churn",
+   "link_count": 0,
+   "link_to": "Gym Membership Churn",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Churn Risk",
+   "link_count": 0,
+   "link_to": "Gym Churn Risk",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Outstanding Dues",
+   "link_count": 0,
+   "link_to": "Gym Outstanding Dues",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Revenue Summary",
+   "link_count": 0,
+   "link_to": "Gym Revenue Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Plan Performance",
+   "link_count": 0,
+   "link_to": "Gym Plan Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Attendance Analysis",
+   "link_count": 0,
+   "link_to": "Gym Attendance Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Class Utilisation",
+   "link_count": 0,
+   "link_to": "Gym Class Utilisation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gym Trainer Performance",
+   "link_count": 0,
+   "link_to": "Gym Trainer Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GymPulse Settings",
+   "link_count": 0,
+   "link_to": "GymPulse Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Membership Plan",
+   "link_count": 0,
+   "link_to": "Gym Membership Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Branch",
+   "link_count": 0,
+   "link_to": "Gym Branch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Studio",
+   "link_count": 0,
+   "link_to": "Gym Studio",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Zone",
+   "link_count": 0,
+   "link_to": "Gym Zone",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Payment Mode",
+   "link_count": 0,
+   "link_to": "Gym Payment Mode",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gym Closure",
+   "link_count": 0,
+   "link_to": "Gym Closure",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Memberships",
+ "name": "GymPulse",
+ "number_cards": [
+  {
+   "label": "Gym Members Inside",
+   "number_card_name": "Gym Members Inside"
+  },
+  {
+   "label": "Gym Check-ins Today",
+   "number_card_name": "Gym Check-ins Today"
+  },
+  {
+   "label": "Gym Classes Today",
+   "number_card_name": "Gym Classes Today"
+  },
+  {
+   "label": "Gym Active Members",
+   "number_card_name": "Gym Active Members"
+  },
+  {
+   "label": "Gym New Members This Month",
+   "number_card_name": "Gym New Members This Month"
+  },
+  {
+   "label": "Gym Ending This Week",
+   "number_card_name": "Gym Ending This Week"
+  },
+  {
+   "label": "Gym High Churn Risk",
+   "number_card_name": "Gym High Churn Risk"
+  },
+  {
+   "label": "Gym Outstanding Dues",
+   "number_card_name": "Gym Outstanding Dues"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Gym Manager"
+  },
+  {
+   "role": "Gym Front Desk"
+  },
+  {
+   "role": "Gym Trainer"
+  }
+ ],
+ "sequence_id": 17.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Front Desk",
+   "link_to": "gym-front-desk",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Check-In Kiosk",
+   "link_to": "gym-check-in-kiosk",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Class Timetable",
+   "link_to": "gym-class-timetable",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Members",
+   "link_to": "Gym Member",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Memberships",
+   "link_to": "Gym Membership",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Door QR Code",
+   "link_to": "gym-door-qr",
+   "stats_filter": "",
+   "type": "Page"
+  }
+ ],
+ "title": "GymPulse"
+}

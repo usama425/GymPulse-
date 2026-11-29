@@ -1,0 +1,78 @@
+/* GymPulse website pages: plans, join, member area, class timetable, door check-in */
+.gp-web { max-width: 980px; margin: 0 auto; padding: 10px 0 40px; }
+.gp-web h1 { font-weight: 800; }
+.gp-web__muted { color: var(--text-muted, #6b7280); }
+.gp-small { font-size: .85rem; }
+.gp-card { background: var(--card-bg, #fff); border: 1px solid var(--border-color, #e5e7eb); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.gp-card--notice { background: #eef2ff; border-color: #c7d2fe; }
+.gp-card--warning { background: #fff7ed; border-color: #fed7aa; }
+.gp-card__title { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }
+.gp-web__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.gp-web label { display: block; font-weight: 600; font-size: .9rem; }
+.gp-web label .form-control { margin-top: 4px; font-weight: 400; }
+.gp-check { font-weight: 400 !important; margin: 6px 0; }
+.gp-inline { display: flex; gap: 6px; margin-top: 4px; }
+.gp-status { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .8rem; font-weight: 700; background: #f3f4f6; color: #374151; }
+.gp-status--active { background: #dcfce7; color: #15803d; }
+.gp-status--frozen { background: #dbeafe; color: #1d4ed8; }
+.gp-status--expired { background: #fee2e2; color: #b91c1c; }
+.gp-status--waitlisted { background: #ffedd5; color: #c2410c; }
+.gp-list { width: 100%; border-collapse: collapse; }
+.gp-list td { padding: 8px 4px; border-bottom: 1px solid var(--border-color, #e5e7eb); vertical-align: middle; }
+
+/* plans */
+.gp-hero { text-align: center; margin: 10px 0 24px; }
+.gp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.gp-plan { position: relative; border: 1px solid var(--border-color, #e5e7eb); border-top: 6px solid var(--plan-color); border-radius: 14px; padding: 20px; background: var(--card-bg, #fff); display: flex; flex-direction: column; }
+.gp-plan h3 { margin: 0 0 6px; }
+.gp-plan__badge { position: absolute; top: 12px; right: 12px; background: var(--plan-color); color: #fff; border-radius: 10px; padding: 2px 10px; font-size: .75rem; font-weight: 700; }
+.gp-plan__price { font-size: 2rem; font-weight: 800; color: var(--plan-color); }
+.gp-plan__length { color: var(--text-muted, #6b7280); margin-bottom: 8px; }
+.gp-plan ul { padding-left: 18px; flex: 1; }
+.gp-plan__cta { margin-top: 12px; }
+
+/* join */
+.gp-join__plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.gp-join__plan { border: 2px solid var(--border-color, #e5e7eb); border-radius: 10px; padding: 10px; cursor: pointer; display: flex !important; flex-direction: column; gap: 2px; }
+.gp-join__plan input { display: none; }
+.gp-join__plan:has(input:checked) { border-color: var(--plan-color); background: #f5f3ff; }
+.gp-join__plan-name { font-weight: 700; }
+.gp-join__plan-price { color: var(--plan-color); font-weight: 800; }
+.gp-waiver { max-height: 220px; overflow-y: auto; border: 1px solid var(--border-color, #e5e7eb); border-radius: 8px; padding: 10px; font-size: .85rem; margin-bottom: 10px; background: #fafafa; }
+.gp-join__total { font-size: 1.2rem; font-weight: 700; margin: 12px 0; }
+
+/* member area */
+.gp-me__head { display: flex; align-items: center; gap: 12px; }
+.gp-me__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.gp-me__card { display: flex; gap: 16px; align-items: center; }
+.gp-me__qr svg { width: 150px; height: 150px; }
+.gp-me__name { font-size: 1.3rem; font-weight: 800; }
+.gp-me__plan { font-weight: 700; color: #4f46e5; margin-top: 6px; }
+.gp-me__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.gp-stat__value { font-size: 1.8rem; font-weight: 800; color: #4f46e5; }
+.gp-stat__label { color: var(--text-muted, #6b7280); font-size: .85rem; }
+.gp-spark polyline { stroke: #4f46e5; }
+.gp-spark circle { fill: #4f46e5; }
+
+/* class timetable */
+.gp-classes__bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.gp-classes__bar select { max-width: 240px; }
+.gp-day__title { margin: 18px 0 8px; font-size: 1.1rem; }
+.gp-class { display: flex; gap: 14px; align-items: center; border: 1px solid var(--border-color, #e5e7eb); border-left: 5px solid var(--class-color); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--card-bg, #fff); }
+.gp-class--cancelled { opacity: .6; }
+.gp-class--cancelled .gp-class__name { text-decoration: line-through; }
+.gp-class--past { opacity: .6; }
+.gp-class__time { font-weight: 800; width: 56px; text-align: center; }
+.gp-class__time span { display: block; color: var(--text-muted, #6b7280); font-weight: 400; font-size: .8rem; }
+.gp-class__info { flex: 1; min-width: 0; }
+.gp-class__name { font-weight: 700; }
+.gp-class__action { text-align: right; min-width: 130px; }
+
+/* door check-in result */
+.gp-door-result { max-width: 480px; }
+.gp-result { text-align: center; border-radius: 20px; padding: 40px 20px; margin: 20px 0; }
+.gp-result--wait { background: #f3f4f6; }
+.gp-result--ok { background: #dcfce7; color: #14532d; }
+.gp-result--no { background: #fee2e2; color: #7f1d1d; }
+.gp-result__icon { font-size: 64px; line-height: 1; font-weight: 800; }
+.gp-result ul { text-align: left; display: inline-block; }

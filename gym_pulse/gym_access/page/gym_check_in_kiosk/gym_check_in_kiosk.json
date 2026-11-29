@@ -1,0 +1,30 @@
+{
+ "content": null,
+ "creation": "2026-11-10 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "users",
+ "idx": 0,
+ "modified": "2026-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Access",
+ "name": "gym-check-in-kiosk",
+ "owner": "Administrator",
+ "page_name": "gym-check-in-kiosk",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Gym Manager"
+  },
+  {
+   "role": "Gym Front Desk"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Check-In Kiosk"
+}

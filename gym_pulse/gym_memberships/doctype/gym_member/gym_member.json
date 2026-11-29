@@ -1,0 +1,662 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-10 10:00:00.000000",
+ "default_print_format": "GymPulse Membership Card",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "first_name",
+  "last_name",
+  "full_name",
+  "gender",
+  "date_of_birth",
+  "column_break_2",
+  "mobile",
+  "email",
+  "home_branch",
+  "column_break_3",
+  "photo",
+  "status",
+  "blocked",
+  "block_reason",
+  "section_break_4",
+  "current_membership",
+  "current_plan",
+  "valid_until",
+  "column_break_5",
+  "member_since",
+  "outstanding_amount",
+  "health_flag",
+  "column_break_6",
+  "last_visit",
+  "total_visits",
+  "churn_risk",
+  "churn_score",
+  "churn_reasons",
+  "win_back_sent_on",
+  "tab_break_7",
+  "section_break_8",
+  "address",
+  "column_break_9",
+  "city",
+  "section_break_10",
+  "emergency_contact_name",
+  "emergency_contact_relation",
+  "column_break_11",
+  "emergency_contact_phone",
+  "section_break_12",
+  "lead_source",
+  "referred_by",
+  "referral_rewarded",
+  "column_break_13",
+  "marketing_opt_in",
+  "user",
+  "tab_break_14",
+  "section_break_15",
+  "fitness_goal",
+  "experience_level",
+  "column_break_16",
+  "target_weight",
+  "section_break_17",
+  "parq_heart_condition",
+  "parq_chest_pain_activity",
+  "parq_chest_pain_rest",
+  "parq_dizziness",
+  "column_break_18",
+  "parq_joint_problem",
+  "parq_bp_medication",
+  "parq_other_reason",
+  "section_break_19",
+  "medical_notes",
+  "column_break_20",
+  "clearance_document",
+  "clearance_received",
+  "tab_break_21",
+  "section_break_22",
+  "waiver_signature",
+  "column_break_23",
+  "paper_waiver_signed",
+  "waiver_signed_name",
+  "waiver_signed",
+  "waiver_signed_on",
+  "section_break_24",
+  "qr_preview",
+  "qr_token"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Member"
+  },
+  {
+   "default": "MEM-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "MEM-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "bold": 1,
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Full Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "Gender",
+   "options": "\nFemale\nMale\nOther"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Mobile",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "home_branch",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Home Branch",
+   "options": "Gym Branch"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "bold": 1,
+   "default": "Prospect",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Prospect\nActive\nFrozen\nExpired",
+   "read_only": 1
+  },
+  {
+   "description": "Refuses every check-in and class booking.",
+   "fieldname": "blocked",
+   "fieldtype": "Check",
+   "label": "Access Blocked"
+  },
+  {
+   "depends_on": "blocked",
+   "fieldname": "block_reason",
+   "fieldtype": "Small Text",
+   "label": "Why",
+   "mandatory_depends_on": "blocked"
+  },
+  {
+   "description": "Kept up to date automatically.",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Membership"
+  },
+  {
+   "fieldname": "current_membership",
+   "fieldtype": "Link",
+   "label": "Current Membership",
+   "no_copy": 1,
+   "options": "Gym Membership",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_plan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Plan",
+   "no_copy": 1,
+   "options": "Gym Membership Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valid Until",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "member_since",
+   "fieldtype": "Date",
+   "label": "Member Since",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Amount Due",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "health_flag",
+   "fieldtype": "Select",
+   "label": "Health Check",
+   "no_copy": 1,
+   "options": "\nClearance Needed\nCleared",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_visit",
+   "fieldtype": "Datetime",
+   "label": "Last Visit",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_visits",
+   "fieldtype": "Int",
+   "label": "Visits",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "churn_risk",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Churn Risk",
+   "no_copy": 1,
+   "options": "\nLow\nMedium\nHigh",
+   "read_only": 1
+  },
+  {
+   "depends_on": "churn_risk",
+   "fieldname": "churn_score",
+   "fieldtype": "Int",
+   "label": "Risk Score",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "churn_reasons",
+   "fieldname": "churn_reasons",
+   "fieldtype": "Small Text",
+   "label": "Risk Reasons",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "win_back_sent_on",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "'We Miss You' Email Sent On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_7",
+   "fieldtype": "Tab Break",
+   "label": "Contact"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Emergency Contact"
+  },
+  {
+   "fieldname": "emergency_contact_name",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "emergency_contact_relation",
+   "fieldtype": "Data",
+   "label": "Relationship"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "emergency_contact_phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Marketing"
+  },
+  {
+   "fieldname": "lead_source",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "How They Found Us",
+   "options": "\nWalk-in\nReferral\nWebsite\nSocial Media\nCorporate\nEvent\nOther"
+  },
+  {
+   "fieldname": "referred_by",
+   "fieldtype": "Link",
+   "label": "Referred By",
+   "options": "Gym Member"
+  },
+  {
+   "depends_on": "referred_by",
+   "fieldname": "referral_rewarded",
+   "fieldtype": "Check",
+   "label": "Referrer Rewarded",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "marketing_opt_in",
+   "fieldtype": "Check",
+   "label": "Agrees to Marketing Emails"
+  },
+  {
+   "description": "Created automatically when the member has an email (see GymPulse Settings).",
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Website Login",
+   "no_copy": 1,
+   "options": "User",
+   "unique": 1
+  },
+  {
+   "fieldname": "tab_break_14",
+   "fieldtype": "Tab Break",
+   "label": "Fitness and Health"
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Goals"
+  },
+  {
+   "fieldname": "fitness_goal",
+   "fieldtype": "Select",
+   "label": "Main Goal",
+   "options": "\nWeight Loss\nMuscle Gain\nStrength\nEndurance\nFlexibility\nGeneral Fitness\nRehabilitation\nSports Performance"
+  },
+  {
+   "fieldname": "experience_level",
+   "fieldtype": "Select",
+   "label": "Experience",
+   "options": "\nBeginner\nIntermediate\nAdvanced"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_weight",
+   "fieldtype": "Float",
+   "label": "Target Weight (kg)",
+   "precision": "1"
+  },
+  {
+   "description": "Only Gym Managers and Trainers can see these answers. Any 'yes' asks for a doctor's clearance; the front desk only sees the Health Check flag.",
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Health Questionnaire (PAR-Q)"
+  },
+  {
+   "fieldname": "parq_heart_condition",
+   "fieldtype": "Check",
+   "label": "A doctor has said they have a heart condition",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "parq_chest_pain_activity",
+   "fieldtype": "Check",
+   "label": "Feels pain in the chest during physical activity",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "parq_chest_pain_rest",
+   "fieldtype": "Check",
+   "label": "Had chest pain in the last month when not active",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "parq_dizziness",
+   "fieldtype": "Check",
+   "label": "Loses balance because of dizziness, or has lost consciousness",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "parq_joint_problem",
+   "fieldtype": "Check",
+   "label": "Has a bone or joint problem that exercise could make worse",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "parq_bp_medication",
+   "fieldtype": "Check",
+   "label": "Takes medicine for blood pressure or a heart condition",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "parq_other_reason",
+   "fieldtype": "Check",
+   "label": "Knows another reason not to do physical activity",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "medical_notes",
+   "fieldtype": "Small Text",
+   "label": "Medical Notes",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clearance_document",
+   "fieldtype": "Attach",
+   "label": "Doctor's Clearance",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "clearance_received",
+   "fieldtype": "Check",
+   "label": "Clearance Received",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tab_break_21",
+   "fieldtype": "Tab Break",
+   "label": "Waiver and Card"
+  },
+  {
+   "fieldname": "section_break_22",
+   "fieldtype": "Section Break",
+   "label": "Waiver"
+  },
+  {
+   "description": "Ask the member to sign on screen, or tick the paper waiver box.",
+   "fieldname": "waiver_signature",
+   "fieldtype": "Signature",
+   "label": "Signature"
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paper_waiver_signed",
+   "fieldtype": "Check",
+   "label": "Signed a Paper Waiver"
+  },
+  {
+   "depends_on": "waiver_signed_name",
+   "fieldname": "waiver_signed_name",
+   "fieldtype": "Data",
+   "label": "Accepted Online As",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waiver_signed",
+   "fieldtype": "Check",
+   "label": "Waiver Signed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "waiver_signed_on",
+   "fieldtype": "Datetime",
+   "label": "Signed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "section_break_24",
+   "fieldtype": "Section Break",
+   "label": "Membership Card"
+  },
+  {
+   "fieldname": "qr_preview",
+   "fieldtype": "HTML",
+   "label": "QR Code"
+  },
+  {
+   "fieldname": "qr_token",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Card Code",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "image_field": "photo",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Memberships",
+ "name": "Gym Member",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Gym Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Front Desk",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Trainer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Gym Trainer",
+   "write": 1
+  }
+ ],
+ "search_fields": "full_name,mobile,email",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1
+}

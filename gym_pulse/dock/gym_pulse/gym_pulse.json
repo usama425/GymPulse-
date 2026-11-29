@@ -1,0 +1,55 @@
+{
+ "app": "gym_pulse",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "id-card",
+   "link_to": "Gym Memberships",
+   "link_type": "Sidebar",
+   "title": "Memberships"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "scan-line",
+   "link_to": "Gym Access",
+   "link_type": "Sidebar",
+   "title": "Access"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "calendar-days",
+   "link_to": "Gym Classes",
+   "link_type": "Sidebar",
+   "title": "Classes"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "dumbbell",
+   "link_to": "Gym Coaching",
+   "link_type": "Sidebar",
+   "title": "Coaching"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "settings",
+   "link_to": "Gym Setup",
+   "link_type": "Sidebar",
+   "title": "Setup"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "gym_pulse",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

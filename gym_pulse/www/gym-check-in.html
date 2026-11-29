@@ -1,0 +1,45 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="gp-web gp-door-result">
+	{% if not member %}
+	<div class="gp-result gp-result--no"><h2>{{ _("Not a member login") }}</h2><p>{{ _("This account is not linked to a membership. Please check in at the front desk.") }}</p></div>
+	{% elif not valid %}
+	<div class="gp-result gp-result--no"><h2>{{ _("Scan the code at the door") }}</h2><p>{{ _("Open your camera and scan the QR code on the screen at the entrance.") }}</p></div>
+	{% else %}
+	<div class="gp-result gp-result--wait"><h2>{{ _("Checking you in...") }}</h2></div>
+	{% endif %}
+	<p class="text-center"><a href="/my-gym">{{ _("My Gym") }}</a></p>
+</div>
+{% endblock %}
+
+{% block script %}
+{% if member and valid %}
+{%- set messages = {"ok": _("You're in!"), "no": _("Not this time"), "again": _("Try Again")} -%}
+<script>
+frappe.ready(() => {
+	const T = {{ messages | tojson }};
+	const args = {{ args | tojson }};
+	const box = document.querySelector(".gp-result");
+	const esc = (v) => frappe.utils.escape_html(v || "");
+	frappe.call({
+		method: "gym_pulse.member_api.self_check_in",
+		type: "POST",
+		args: { b: args.b, t: args.t, z: args.z || null },
+		callback(r) {
+			const res = r.message;
+			if (!res) return;
+			box.className = "gp-result " + (res.allowed ? "gp-result--ok" : "gp-result--no");
+			const alerts = (res.alerts || []).map((a) => `<li>${esc(a)}</li>`).join("");
+			box.innerHTML = `<div class="gp-result__icon">${res.allowed ? "✓" : "✕"}</div>
+				<h2>${res.allowed ? T.ok : T.no}</h2><p>${esc(res.message)}</p>${alerts ? `<ul>${alerts}</ul>` : ""}`;
+		},
+		error() {
+			box.className = "gp-result gp-result--no";
+			box.innerHTML = `<div class="gp-result__icon">✕</div><h2>${T.no}</h2>`;
+		},
+	});
+});
+</script>
+{% endif %}
+{% endblock %}

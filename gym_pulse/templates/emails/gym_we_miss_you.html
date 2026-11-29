@@ -1,0 +1,9 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2937;">
+	<h2 style="color: #4f46e5; margin-bottom: 4px;">{{ _("We miss you!") }}</h2>
+	<p>{{ _("Hi {0},").format(member.first_name or member.full_name) }}</p>
+	<p>{{ _("We haven't seen you at the gym for a while. Life gets busy, but a short session is better than none, and every visit counts.") }}</p>
+	<p>{{ _("Why not book a class this week? Training with others is a great way to get back into the habit.") }}</p>
+	<p><a href="{{ gym.classes }}" style="background: #4f46e5; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none; display: inline-block;">{{ _("See This Week's Classes") }}</a></p>
+	<p>{{ _("If something is keeping you away, reply to this email: we're happy to help, adjust your plan or freeze your membership.") }}</p>
+	<p style="color: #6b7280; font-size: 13px;">{{ gym.name }}{% if gym.phone %} · {{ gym.phone }}{% endif %}</p>
+</div>

@@ -1,0 +1,12 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2937;">
+	<h2 style="color: #15803d; margin-bottom: 4px;">{{ _("Payment received") }}</h2>
+	<p>{{ _("Hi {0},").format(member.first_name or member.full_name) }}</p>
+	<p>{{ _("Thank you: we received {0} by {1} on {2}.").format(frappe.format(doc.paid_amount, "Currency"), doc.payment_mode, frappe.format(doc.posting_date, "Date")) }}</p>
+	<table style="border-collapse: collapse; width: 100%; margin: 10px 0;">
+		{% for row in doc.allocations %}
+		<tr><td style="padding: 4px 0;">{{ row.description or row.reference_name }}</td><td style="padding: 4px 0; text-align: right;">{{ frappe.format(row.allocated_amount, "Currency") }}</td></tr>
+		{% endfor %}
+	</table>
+	{% if has_receipt %}<p style="color: #6b7280;">{{ _("Your receipt {0} is attached.").format(doc.name) }}</p>{% endif %}
+	<p style="color: #6b7280; font-size: 13px;">{{ gym.name }}{% if gym.phone %} · {{ gym.phone }}{% endif %}</p>
+</div>

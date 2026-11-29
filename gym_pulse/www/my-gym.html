@@ -1,0 +1,182 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="gp-web gp-me">
+	{% if no_member %}
+	<h1>{{ _("My Gym") }}</h1>
+	<div class="gp-card">{{ _("This login is not linked to a membership yet. Please ask at the front desk, or") }} <a href="/gym-plans">{{ _("see our plans") }}</a>.</div>
+	{% else %}
+	{% set m = membership %}
+	<div class="gp-me__head">
+		<h1>{{ _("Hi {0}!").format(member.first_name) }}</h1>
+		<span class="gp-status gp-status--{{ member.status | lower }}">{{ _(member.status) }}</span>
+	</div>
+
+	{% if pending %}
+	<div class="gp-card gp-card--notice">{{ _("Your {0} membership starts once you pay {1} at the front desk.").format(pending.plan, frappe.format(pending.grand_total, "Currency")) }}</div>
+	{% endif %}
+	{% if ban %}
+	<div class="gp-card gp-card--warning">{{ _("Online class booking is paused until {0} because of repeated no-shows.").format(frappe.format(ban, "Date")) }}</div>
+	{% endif %}
+
+	<div class="gp-me__grid">
+		<div class="gp-card gp-me__card">
+			<div class="gp-me__qr">{{ qr_svg }}</div>
+			<div class="gp-me__card-info">
+				<div class="gp-me__name">{{ member.full_name }}</div>
+				<div class="gp-web__muted">{{ member.name }}</div>
+				{% if m %}
+				<div class="gp-me__plan">{{ m.plan }}</div>
+				<div>{{ _("Valid until {0}").format(frappe.format(member.valid_until or m.end_date, "Date")) }}</div>
+				{% if m.plan_type == "Visit Pack" %}<div>{{ _("{0} of {1} visits left").format(m.visits_remaining, m.visits_included) }}</div>{% endif %}
+				{% if m.status == "Frozen" %}<div class="text-primary">{{ _("Frozen right now") }}</div>{% endif %}
+				{% if m.status == "Scheduled" %}<div>{{ _("Starts {0}").format(frappe.format(m.start_date, "Date")) }}</div>{% endif %}
+				{% endif %}
+				{% if member.outstanding_amount > 0 %}<div class="text-danger">{{ _("To pay: {0}").format(frappe.format(member.outstanding_amount, "Currency")) }}</div>{% endif %}
+				<p class="gp-web__muted gp-small">{{ _("Show this code at the kiosk when you arrive.") }}</p>
+			</div>
+		</div>
+		<div class="gp-card gp-me__stats">
+			<div class="gp-stat"><div class="gp-stat__value">{{ visits_this_month }}</div><div class="gp-stat__label">{{ _("visits this month") }}</div></div>
+			<div class="gp-stat"><div class="gp-stat__value">{{ streak }}</div><div class="gp-stat__label">{{ _("weeks in a row") }}</div></div>
+			{% if classes_used is not none and plan %}<div class="gp-stat"><div class="gp-stat__value">{{ classes_used }}/{{ plan.classes_per_month }}</div><div class="gp-stat__label">{{ _("classes this month") }}</div></div>{% endif %}
+			<div class="gp-stat"><div class="gp-stat__value">{{ member.total_visits or 0 }}</div><div class="gp-stat__label">{{ _("visits in total") }}</div></div>
+		</div>
+	</div>
+
+	<div class="gp-card">
+		<div class="gp-card__title">{{ _("My classes") }} <a class="gp-small" href="/gym-classes">{{ _("Book a class") }} →</a></div>
+		{% if bookings %}
+		<table class="gp-list">
+			{% for b in bookings %}
+			<tr>
+				<td><b>{{ b.class_type }}</b><div class="gp-web__muted gp-small">{{ b.trainer_name }} · {{ b.studio }}</div></td>
+				<td>{{ frappe.format(b.session_date, "Date") }} {{ b.start_label }}</td>
+				<td>{% if b.status == "Waitlisted" %}<span class="gp-status gp-status--waitlisted">{{ _("Waitlist #{0}").format(b.waitlist_position) }}</span>{% else %}<span class="gp-status gp-status--active">{{ _("Booked") }}</span>{% endif %}</td>
+				<td class="text-right"><button class="btn btn-default btn-sm gp-cancel-class" data-booking="{{ b.name }}">{{ _("Cancel") }}</button></td>
+			</tr>
+			{% endfor %}
+		</table>
+		{% else %}<p class="gp-web__muted">{{ _("No upcoming classes.") }}</p>{% endif %}
+	</div>
+
+	{% if assessments %}
+	<div class="gp-card">
+		<div class="gp-card__title">{{ _("My progress") }}</div>
+		{% if weight_chart %}<div class="gp-me__chart">{{ weight_chart }}</div>{% endif %}
+		{% if weight_change is defined and weight_change is not none %}<p>{{ _("Weight: {0} kg since your first assessment.").format(("+" if weight_change > 0 else "") ~ weight_change) }}{% if fat_change is not none %} {{ _("Body fat: {0} points.").format(("+" if fat_change > 0 else "") ~ fat_change) }}{% endif %}</p>{% endif %}
+		<table class="gp-list">
+			<tr class="gp-web__muted"><td>{{ _("Date") }}</td><td>{{ _("Weight") }}</td><td>{{ _("Body Fat") }}</td><td>{{ _("BMI") }}</td><td>{{ _("Waist") }}</td></tr>
+			{% for a in assessments | reverse %}
+			<tr><td>{{ frappe.format(a.assessment_date, "Date") }}</td><td>{{ a.weight_kg or "" }}</td><td>{{ a.body_fat_percent or "" }}{% if a.body_fat_percent %}%{% endif %}</td><td>{{ a.bmi or "" }}</td><td>{{ a.waist_cm or "" }}</td></tr>
+			{% endfor %}
+		</table>
+	</div>
+	{% endif %}
+
+	{% if workout %}
+	<div class="gp-card">
+		<div class="gp-card__title">{{ _("My workout: {0}").format(workout.title) }}</div>
+		{% if workout.notes %}<p class="gp-web__muted">{{ workout.notes }}</p>{% endif %}
+		{% for day in workout.days %}
+		<h4>{{ _(day.day) }}</h4>
+		<table class="gp-list">
+			{% for row in day.rows %}<tr><td>{{ row.exercise }}</td><td>{{ row.sets }} × {{ row.reps }}</td><td>{{ row.load or "" }}</td><td>{% if row.rest_seconds %}{{ _("rest {0}s").format(row.rest_seconds) }}{% endif %}</td></tr>{% endfor %}
+		</table>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	<div class="gp-me__grid">
+		{% if can_renew %}
+		<div class="gp-card" id="renew">
+			<div class="gp-card__title">{{ _("Renew") }}</div>
+			<p class="gp-web__muted">{{ _("Your renewal starts the day after your current membership ends. Pay at the front desk.") }}</p>
+			<select class="form-control gp-renew-plan">{% for name in renewal_plans %}<option value="{{ name | e }}" {% if m and name == m.plan %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+			<button class="btn btn-primary gp-renew" style="margin-top:10px">{{ _("Renew My Membership") }}</button>
+		</div>
+		{% endif %}
+		{% if can_freeze %}
+		<div class="gp-card">
+			<div class="gp-card__title">{{ _("Freeze") }}</div>
+			<p class="gp-web__muted">{{ _("Going away or injured? Pause your membership; the days are added to the end. Rules: {0} to {1} days.").format(plan.min_freeze_days or 1, plan.max_freeze_days or "∞") }}{% if plan.freeze_fee %} {{ _("Fee: {0}.").format(frappe.format(plan.freeze_fee, "Currency")) }}{% endif %}</p>
+			<div class="gp-web__grid">
+				<label>{{ _("From") }}<input type="date" class="form-control gp-freeze-from"></label>
+				<label>{{ _("Until") }}<input type="date" class="form-control gp-freeze-to"></label>
+				<label>{{ _("Reason") }}<select class="form-control gp-freeze-reason"><option value="Travel">{{ _("Travel") }}</option><option value="Medical">{{ _("Medical") }}</option><option value="Work">{{ _("Work") }}</option><option value="Personal">{{ _("Personal") }}</option></select></label>
+			</div>
+			<button class="btn btn-default gp-freeze" style="margin-top:10px">{{ _("Freeze My Membership") }}</button>
+		</div>
+		{% endif %}
+	</div>
+	{% if freezes %}
+	<div class="gp-card">
+		<div class="gp-card__title">{{ _("Freezes") }}</div>
+		{% for f in freezes %}<p>{{ frappe.format(f.from_date, "Date") }} → {{ frappe.format(f.to_date, "Date") }} ({{ f.days }} {{ _("days") }}) · {{ _(f.status) }}</p>{% endfor %}
+	</div>
+	{% endif %}
+
+	{% if recent_visits %}
+	<div class="gp-card">
+		<div class="gp-card__title">{{ _("Recent visits") }}</div>
+		<table class="gp-list">{% for v in recent_visits %}<tr><td>{{ frappe.format(v.check_in_time, "Datetime") }}</td><td>{{ v.branch }}</td><td>{% if v.duration_minutes %}{{ _("{0} min").format(v.duration_minutes) }}{% endif %}</td></tr>{% endfor %}</table>
+	</div>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if not no_member %}
+{%- set messages = {"cancel": _("Cancel this booking?"), "renew": _("Renew your membership? You can pay at the front desk."), "renewed": _("Renewed! Your new membership runs from {0} to {1}."), "freeze": _("Freeze your membership for these dates?"), "frozen": _("Frozen for {0} days.")} -%}
+<script>
+frappe.ready(() => {
+	const T = {{ messages | tojson }};
+	const reload = () => window.location.reload();
+	document.querySelectorAll(".gp-cancel-class").forEach((btn) =>
+		btn.addEventListener("click", () => {
+			if (!window.confirm(T.cancel)) return;
+			frappe.call({ method: "gym_pulse.member_api.cancel_class", type: "POST", args: { booking: btn.dataset.booking }, freeze: true, callback: reload });
+		})
+	);
+	const renew = document.querySelector(".gp-renew");
+	if (renew) {
+		renew.addEventListener("click", () => {
+			if (!window.confirm(T.renew)) return;
+			frappe.call({
+				method: "gym_pulse.member_api.renew_online",
+				type: "POST",
+				freeze: true,
+				args: { plan: document.querySelector(".gp-renew-plan").value },
+				callback(r) {
+					if (!r.message) return;
+					const day = (iso) => new Date(iso + "T00:00:00").toLocaleDateString();
+					frappe.msgprint(T.renewed.replace("{0}", day(r.message.start)).replace("{1}", day(r.message.end)));
+					setTimeout(reload, 2000);
+				},
+			});
+		});
+	}
+	const freeze = document.querySelector(".gp-freeze");
+	if (freeze) {
+		freeze.addEventListener("click", () => {
+			const from_date = document.querySelector(".gp-freeze-from").value;
+			const to_date = document.querySelector(".gp-freeze-to").value;
+			if (!from_date || !to_date || !window.confirm(T.freeze)) return;
+			frappe.call({
+				method: "gym_pulse.member_api.request_freeze",
+				type: "POST",
+				freeze: true,
+				args: { from_date, to_date, reason: document.querySelector(".gp-freeze-reason").value },
+				callback(r) {
+					if (!r.message) return;
+					frappe.msgprint(T.frozen.replace("{0}", r.message.days));
+					setTimeout(reload, 2000);
+				},
+			});
+		});
+	}
+});
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,686 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-10 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "gym_name",
+  "default_branch",
+  "column_break_3",
+  "logo",
+  "column_break_4",
+  "phone",
+  "email",
+  "section_break_5",
+  "tax_rate",
+  "column_break_6",
+  "prices_include_tax",
+  "section_break_7",
+  "require_waiver",
+  "create_portal_users",
+  "column_break_8",
+  "max_discount_percent",
+  "referral_reward_days",
+  "section_break_9",
+  "waiver_text",
+  "tab_break_10",
+  "section_break_11",
+  "renewal_reminder_days",
+  "auto_renew_days_before",
+  "column_break_12",
+  "waive_joining_fee_on_renewal",
+  "renewal_discount_percent",
+  "section_break_13",
+  "payment_due_days",
+  "column_break_14",
+  "block_check_in_when_overdue",
+  "section_break_15",
+  "plan_change_fee",
+  "allow_downgrades",
+  "column_break_16",
+  "allow_online_freeze",
+  "freeze_notice_days",
+  "section_break_17",
+  "churn_grace_days",
+  "risk_days_absent_medium",
+  "risk_days_absent_high",
+  "column_break_18",
+  "expiry_risk_days",
+  "win_back_email_days",
+  "send_birthday_emails",
+  "tab_break_19",
+  "section_break_20",
+  "cooldown_minutes",
+  "auto_checkout_hours",
+  "match_class_minutes",
+  "column_break_21",
+  "enforce_opening_hours",
+  "enforce_occupancy",
+  "section_break_22",
+  "allow_self_check_in",
+  "column_break_23",
+  "qr_rotation_seconds",
+  "qr_secret",
+  "tab_break_24",
+  "section_break_25",
+  "booking_window_days",
+  "booking_closes_minutes",
+  "max_open_bookings",
+  "column_break_26",
+  "cancel_cutoff_hours",
+  "enable_waitlist",
+  "waitlist_size",
+  "waitlist_cutoff_minutes",
+  "section_break_27",
+  "auto_no_show",
+  "late_cancel_counts_as_no_show",
+  "column_break_28",
+  "no_show_limit",
+  "no_show_window_days",
+  "booking_ban_days",
+  "section_break_29",
+  "schedule_horizon_days",
+  "column_break_30",
+  "class_reminder_hours",
+  "tab_break_31",
+  "section_break_32",
+  "allow_online_signup",
+  "allow_online_renewal",
+  "column_break_33",
+  "online_start_days",
+  "min_member_age",
+  "section_break_34",
+  "send_welcome_email",
+  "send_booking_emails",
+  "column_break_35",
+  "send_payment_receipts"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Gym"
+  },
+  {
+   "default": "GymPulse Fitness",
+   "description": "Shown on the website, in emails and on membership cards.",
+   "fieldname": "gym_name",
+   "fieldtype": "Data",
+   "label": "Gym Name"
+  },
+  {
+   "description": "Used when a document does not name its branch.",
+   "fieldname": "default_branch",
+   "fieldtype": "Link",
+   "label": "Default Branch",
+   "options": "Gym Branch"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Tax"
+  },
+  {
+   "default": "0",
+   "description": "Sales tax / VAT on memberships and personal training. 0 = no tax.",
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate (%)"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "prices_include_tax",
+   "fieldtype": "Check",
+   "label": "Prices Include Tax"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Members"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_waiver",
+   "fieldtype": "Check",
+   "label": "Members Must Sign the Waiver Before Their First Visit"
+  },
+  {
+   "default": "1",
+   "description": "Members see their QR code, book classes, freeze and renew at <b>/my-gym</b>.",
+   "fieldname": "create_portal_users",
+   "fieldtype": "Check",
+   "label": "Give Members With an Email a Website Login"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "20",
+   "description": "Gym Managers can give more.",
+   "fieldname": "max_discount_percent",
+   "fieldtype": "Percent",
+   "label": "Front Desk Discount Limit (%)"
+  },
+  {
+   "default": "7",
+   "description": "Added to a member's membership when someone they referred buys a first paid membership. 0 = off.",
+   "fieldname": "referral_reward_days",
+   "fieldtype": "Int",
+   "label": "Referral Reward (Days)"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Waiver"
+  },
+  {
+   "description": "Members accept this when they join online; it is also printed on the membership agreement.",
+   "fieldname": "waiver_text",
+   "fieldtype": "Text Editor",
+   "label": "Waiver and Membership Terms"
+  },
+  {
+   "fieldname": "tab_break_10",
+   "fieldtype": "Tab Break",
+   "label": "Memberships"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Renewals"
+  },
+  {
+   "default": "7,3,1",
+   "description": "Comma-separated, e.g. 7,3,1. Empty = no reminders.",
+   "fieldname": "renewal_reminder_days",
+   "fieldtype": "Data",
+   "label": "Remind Members Before Expiry (Days)"
+  },
+  {
+   "default": "3",
+   "fieldname": "auto_renew_days_before",
+   "fieldtype": "Int",
+   "label": "Create Automatic Renewals (Days Before Expiry)"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "waive_joining_fee_on_renewal",
+   "fieldtype": "Check",
+   "label": "No Joining Fee on Renewals"
+  },
+  {
+   "default": "0",
+   "fieldname": "renewal_discount_percent",
+   "fieldtype": "Percent",
+   "label": "Loyalty Discount on Renewals (%)"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Payments"
+  },
+  {
+   "default": "7",
+   "fieldname": "payment_due_days",
+   "fieldtype": "Int",
+   "label": "Payment Due Within (Days of the Start Date)"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_check_in_when_overdue",
+   "fieldtype": "Check",
+   "label": "Refuse Check-in When a Payment Is Overdue"
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Upgrades and Freezes"
+  },
+  {
+   "default": "0",
+   "fieldname": "plan_change_fee",
+   "fieldtype": "Currency",
+   "label": "Plan Change Fee"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_downgrades",
+   "fieldtype": "Check",
+   "label": "Allow Changes to a Cheaper Plan"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_online_freeze",
+   "fieldtype": "Check",
+   "label": "Members Can Freeze Online"
+  },
+  {
+   "default": "1",
+   "depends_on": "allow_online_freeze",
+   "fieldname": "freeze_notice_days",
+   "fieldtype": "Int",
+   "label": "Online Freezes Start at Least (Days Ahead)"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Retention"
+  },
+  {
+   "default": "14",
+   "description": "Members who come back within this time are not counted as lost in the churn report.",
+   "fieldname": "churn_grace_days",
+   "fieldtype": "Int",
+   "label": "A Member Is Lost After (Days Without a Membership)"
+  },
+  {
+   "default": "10",
+   "fieldname": "risk_days_absent_medium",
+   "fieldtype": "Int",
+   "label": "Medium Churn Risk After (Days Without a Visit)"
+  },
+  {
+   "default": "21",
+   "fieldname": "risk_days_absent_high",
+   "fieldtype": "Int",
+   "label": "High Churn Risk After (Days Without a Visit)"
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "14",
+   "fieldname": "expiry_risk_days",
+   "fieldtype": "Int",
+   "label": "Unrenewed Memberships Are a Risk Within (Days of Expiry)"
+  },
+  {
+   "default": "14",
+   "description": "0 = off. Sent once per absence, only to members who agree to marketing emails.",
+   "fieldname": "win_back_email_days",
+   "fieldtype": "Int",
+   "label": "'We Miss You' Email After (Days Without a Visit)"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_birthday_emails",
+   "fieldtype": "Check",
+   "label": "Send Birthday Greetings"
+  },
+  {
+   "fieldname": "tab_break_19",
+   "fieldtype": "Tab Break",
+   "label": "Check-in"
+  },
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "default": "5",
+   "fieldname": "cooldown_minutes",
+   "fieldtype": "Int",
+   "label": "Ignore Repeat Scans Within (Minutes)"
+  },
+  {
+   "default": "4",
+   "fieldname": "auto_checkout_hours",
+   "fieldtype": "Int",
+   "label": "Check Members Out Automatically After (Hours)"
+  },
+  {
+   "default": "30",
+   "fieldname": "match_class_minutes",
+   "fieldtype": "Int",
+   "label": "A Check-in Marks Class Attendance Up To (Minutes Before the Class)"
+  },
+  {
+   "fieldname": "column_break_21",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_opening_hours",
+   "fieldtype": "Check",
+   "label": "Refuse Check-ins Outside Opening Hours"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_occupancy",
+   "fieldtype": "Check",
+   "label": "Refuse Check-ins When a Branch Is Full"
+  },
+  {
+   "description": "Put the <b>Door QR Code</b> page on a screen at the entrance. Members scan it with their phone to check themselves in. The code changes every few seconds, so a photo of it soon stops working.",
+   "fieldname": "section_break_22",
+   "fieldtype": "Section Break",
+   "label": "Door QR Code (Self Check-in)"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_self_check_in",
+   "fieldtype": "Check",
+   "label": "Members Can Check In by Scanning the Door QR Code"
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "qr_rotation_seconds",
+   "fieldtype": "Int",
+   "label": "New Door Code Every (Seconds)"
+  },
+  {
+   "fieldname": "qr_secret",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "Door Code Secret",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "tab_break_24",
+   "fieldtype": "Tab Break",
+   "label": "Classes"
+  },
+  {
+   "fieldname": "section_break_25",
+   "fieldtype": "Section Break",
+   "label": "Booking"
+  },
+  {
+   "default": "7",
+   "fieldname": "booking_window_days",
+   "fieldtype": "Int",
+   "label": "Members Can Book Up To (Days Ahead)"
+  },
+  {
+   "default": "15",
+   "fieldname": "booking_closes_minutes",
+   "fieldtype": "Int",
+   "label": "Online Booking Closes (Minutes Before the Class)"
+  },
+  {
+   "default": "6",
+   "description": "0 = no limit.",
+   "fieldname": "max_open_bookings",
+   "fieldtype": "Int",
+   "label": "Upcoming Bookings per Member"
+  },
+  {
+   "fieldname": "column_break_26",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2",
+   "description": "Later cancellations are recorded as late cancellations.",
+   "fieldname": "cancel_cutoff_hours",
+   "fieldtype": "Int",
+   "label": "Free Cancellation Until (Hours Before the Class)"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_waitlist",
+   "fieldtype": "Check",
+   "label": "Waitlist When a Class Is Full"
+  },
+  {
+   "default": "5",
+   "depends_on": "enable_waitlist",
+   "fieldname": "waitlist_size",
+   "fieldtype": "Int",
+   "label": "Waitlist Places per Class"
+  },
+  {
+   "default": "60",
+   "depends_on": "enable_waitlist",
+   "fieldname": "waitlist_cutoff_minutes",
+   "fieldtype": "Int",
+   "label": "Stop Moving People Up From the Waitlist (Minutes Before the Class)"
+  },
+  {
+   "fieldname": "section_break_27",
+   "fieldtype": "Section Break",
+   "label": "No-Shows"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_no_show",
+   "fieldtype": "Check",
+   "label": "Mark Members Who Did Not Come as No-Show When a Class Ends"
+  },
+  {
+   "default": "1",
+   "fieldname": "late_cancel_counts_as_no_show",
+   "fieldtype": "Check",
+   "label": "Late Cancellations Count Towards the No-Show Limit"
+  },
+  {
+   "fieldname": "column_break_28",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "description": "0 = no limit.",
+   "fieldname": "no_show_limit",
+   "fieldtype": "Int",
+   "label": "No-Shows Allowed"
+  },
+  {
+   "default": "30",
+   "fieldname": "no_show_window_days",
+   "fieldtype": "Int",
+   "label": "Within (Days)"
+  },
+  {
+   "default": "7",
+   "fieldname": "booking_ban_days",
+   "fieldtype": "Int",
+   "label": "Then Pause Booking For (Days)"
+  },
+  {
+   "fieldname": "section_break_29",
+   "fieldtype": "Section Break",
+   "label": "Timetable"
+  },
+  {
+   "default": "14",
+   "fieldname": "schedule_horizon_days",
+   "fieldtype": "Int",
+   "label": "Create Class Sessions (Days Ahead)"
+  },
+  {
+   "fieldname": "column_break_30",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "description": "0 = no reminders.",
+   "fieldname": "class_reminder_hours",
+   "fieldtype": "Int",
+   "label": "Email a Reminder (Hours Before the Class)"
+  },
+  {
+   "fieldname": "tab_break_31",
+   "fieldtype": "Tab Break",
+   "label": "Online"
+  },
+  {
+   "description": "Plans at <b>/gym-plans</b>, online sign-up at <b>/join</b>, the member area at <b>/my-gym</b> and the class timetable at <b>/gym-classes</b>.",
+   "fieldname": "section_break_32",
+   "fieldtype": "Section Break",
+   "label": "Website"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_online_signup",
+   "fieldtype": "Check",
+   "label": "New Members Can Join Online"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_online_renewal",
+   "fieldtype": "Check",
+   "label": "Members Can Renew Online"
+  },
+  {
+   "fieldname": "column_break_33",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "online_start_days",
+   "fieldtype": "Int",
+   "label": "Online Memberships Can Start Up To (Days Ahead)"
+  },
+  {
+   "default": "16",
+   "fieldname": "min_member_age",
+   "fieldtype": "Int",
+   "label": "Youngest Age to Join Online (Years)"
+  },
+  {
+   "fieldname": "section_break_34",
+   "fieldtype": "Section Break",
+   "label": "Emails"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_welcome_email",
+   "fieldtype": "Check",
+   "label": "Welcome Email for New Members"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_booking_emails",
+   "fieldtype": "Check",
+   "label": "Class Booking Emails"
+  },
+  {
+   "fieldname": "column_break_35",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_payment_receipts",
+   "fieldtype": "Check",
+   "label": "Email Payment Receipts"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Setup",
+ "name": "GymPulse Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Front Desk",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Trainer",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

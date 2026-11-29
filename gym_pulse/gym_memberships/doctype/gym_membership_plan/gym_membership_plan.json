@@ -1,0 +1,390 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:plan_name",
+ "creation": "2026-11-10 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_name",
+  "plan_type",
+  "is_active",
+  "column_break_1",
+  "price",
+  "joining_fee",
+  "column_break_2",
+  "is_trial",
+  "available_online",
+  "color",
+  "section_break_3",
+  "duration_value",
+  "duration_unit",
+  "column_break_4",
+  "visits_included",
+  "validity_days",
+  "column_break_5",
+  "max_visits_per_day",
+  "section_break_6",
+  "all_branches",
+  "branches",
+  "column_break_7",
+  "access_from",
+  "access_to",
+  "column_break_8",
+  "extra_zones",
+  "section_break_9",
+  "class_access",
+  "class_types",
+  "column_break_10",
+  "classes_per_month",
+  "section_break_11",
+  "allow_freeze",
+  "max_freezes",
+  "column_break_12",
+  "min_freeze_days",
+  "max_freeze_days",
+  "column_break_13",
+  "freeze_fee",
+  "section_break_14",
+  "description",
+  "column_break_15",
+  "features",
+  "sort_order",
+  "section_break_16",
+  "active_members"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Plan Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Time Based",
+   "fieldname": "plan_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Plan Type",
+   "options": "Time Based\nVisit Pack",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price",
+   "reqd": 1
+  },
+  {
+   "fieldname": "joining_fee",
+   "fieldtype": "Currency",
+   "label": "Joining Fee"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Can be taken once per person.",
+   "fieldname": "is_trial",
+   "fieldtype": "Check",
+   "label": "Free Trial"
+  },
+  {
+   "default": "1",
+   "description": "Listed at /gym-plans and /join.",
+   "fieldname": "available_online",
+   "fieldtype": "Check",
+   "label": "Sold Online"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Colour"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Length"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.plan_type=='Time Based'",
+   "fieldname": "duration_value",
+   "fieldtype": "Int",
+   "label": "Lasts",
+   "mandatory_depends_on": "eval:doc.plan_type=='Time Based'"
+  },
+  {
+   "default": "Months",
+   "depends_on": "eval:doc.plan_type=='Time Based'",
+   "fieldname": "duration_unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "options": "Days\nWeeks\nMonths\nYears"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.plan_type=='Visit Pack'",
+   "fieldname": "visits_included",
+   "fieldtype": "Int",
+   "label": "Visits",
+   "mandatory_depends_on": "eval:doc.plan_type=='Visit Pack'"
+  },
+  {
+   "default": "90",
+   "depends_on": "eval:doc.plan_type=='Visit Pack'",
+   "fieldname": "validity_days",
+   "fieldtype": "Int",
+   "label": "Valid For (Days)"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "0 = no limit.",
+   "fieldname": "max_visits_per_day",
+   "fieldtype": "Int",
+   "label": "Visits per Day"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Access"
+  },
+  {
+   "default": "1",
+   "fieldname": "all_branches",
+   "fieldtype": "Check",
+   "label": "Valid at Every Branch"
+  },
+  {
+   "depends_on": "eval:!doc.all_branches",
+   "fieldname": "branches",
+   "fieldtype": "Table MultiSelect",
+   "label": "Branches",
+   "options": "Gym Plan Branch"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "For off-peak plans, e.g. 10:00 to 16:00. Empty = whenever the gym is open.",
+   "fieldname": "access_from",
+   "fieldtype": "Time",
+   "label": "Access From"
+  },
+  {
+   "fieldname": "access_to",
+   "fieldtype": "Time",
+   "label": "Access Until"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "extra_zones",
+   "fieldtype": "Table MultiSelect",
+   "label": "Premium Zones Included",
+   "options": "Gym Plan Zone"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Classes"
+  },
+  {
+   "default": "All Classes",
+   "fieldname": "class_access",
+   "fieldtype": "Select",
+   "label": "Classes",
+   "options": "All Classes\nSelected Classes\nNo Classes"
+  },
+  {
+   "depends_on": "eval:doc.class_access=='Selected Classes'",
+   "fieldname": "class_types",
+   "fieldtype": "Table MultiSelect",
+   "label": "Classes Included",
+   "options": "Gym Plan Class Type"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.class_access!='No Classes'",
+   "description": "0 = unlimited.",
+   "fieldname": "classes_per_month",
+   "fieldtype": "Int",
+   "label": "Class Bookings per Month"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Freezing"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_freeze",
+   "fieldtype": "Check",
+   "label": "Can Be Frozen"
+  },
+  {
+   "default": "2",
+   "depends_on": "allow_freeze",
+   "fieldname": "max_freezes",
+   "fieldtype": "Int",
+   "label": "Freezes per Membership"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "7",
+   "depends_on": "allow_freeze",
+   "fieldname": "min_freeze_days",
+   "fieldtype": "Int",
+   "label": "Shortest Freeze (Days)"
+  },
+  {
+   "default": "60",
+   "depends_on": "allow_freeze",
+   "fieldname": "max_freeze_days",
+   "fieldtype": "Int",
+   "label": "Most Days Frozen in Total"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "allow_freeze",
+   "fieldname": "freeze_fee",
+   "fieldtype": "Currency",
+   "label": "Fee per Freeze"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Website"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Short Description"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "One per line; shown on the plans page.",
+   "fieldname": "features",
+   "fieldtype": "Small Text",
+   "label": "Highlights"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break",
+   "label": "Statistics"
+  },
+  {
+   "fieldname": "active_members",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Active Members",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Memberships",
+ "name": "Gym Membership Plan",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Front Desk",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Trainer",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

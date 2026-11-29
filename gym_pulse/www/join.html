@@ -1,0 +1,149 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="gp-web gp-join">
+	<h1>{{ _("Join {0}").format(gym_name) }}</h1>
+	{% if closed or not plans %}
+	<div class="gp-card">{{ _("Online sign-up is closed right now. Please visit us at the front desk.") }}</div>
+	{% else %}
+	<p class="gp-web__muted">{{ _("Already a member?") }} <a href="{{ login_url }}">{{ _("Log in") }}</a></p>
+	<form class="gp-join__form">
+		<div class="gp-card">
+			<h3>1. {{ _("Choose a plan") }}</h3>
+			<div class="gp-join__plans">
+				{% for plan in plans %}
+				<label class="gp-join__plan" style="--plan-color: {{ plan.color or '#4f46e5' }}">
+					<input type="radio" name="plan" value="{{ plan.name | e }}" data-price="{{ plan.price }}" data-fee="{{ plan.joining_fee or 0 }}" {% if plan.name == selected %}checked{% endif %}>
+					<span class="gp-join__plan-name">{{ plan.name }}</span>
+					<span class="gp-join__plan-price">{% if plan.price %}{{ frappe.format(plan.price, "Currency") }}{% else %}{{ _("Free") }}{% endif %}</span>
+					<span class="gp-web__muted gp-small">{{ plan.length }}</span>
+				</label>
+				{% endfor %}
+			</div>
+			<div class="gp-web__grid">
+				<label>{{ _("Start Date") }}<input type="date" name="start_date" class="form-control" value="{{ today }}" min="{{ today }}" max="{{ last_start }}" required></label>
+				<label>{{ _("Promo Code (optional)") }}
+					<span class="gp-inline"><input name="promo_code" class="form-control" maxlength="20" autocomplete="off"><button type="button" class="btn btn-default gp-promo-check">{{ _("Apply") }}</button></span>
+					<span class="gp-promo-result gp-small"></span>
+				</label>
+			</div>
+		</div>
+		<div class="gp-card">
+			<h3>2. {{ _("About you") }}</h3>
+			<div class="gp-web__grid">
+				<label>{{ _("First Name") }}<input name="first_name" class="form-control" maxlength="60" required></label>
+				<label>{{ _("Last Name") }}<input name="last_name" class="form-control" maxlength="60" required></label>
+				<label>{{ _("Email") }}<input name="email" type="email" class="form-control" maxlength="120" required></label>
+				<label>{{ _("Mobile") }}<input name="mobile" type="tel" class="form-control" maxlength="30" required></label>
+				<label>{{ _("Date of Birth") }}<input name="date_of_birth" type="date" class="form-control" max="{{ today }}" required></label>
+				<label>{{ _("Gender") }}<select name="gender" class="form-control"><option value=""></option><option value="Female">{{ _("Female") }}</option><option value="Male">{{ _("Male") }}</option><option value="Other">{{ _("Other") }}</option></select></label>
+				<label>{{ _("Main Goal") }}<select name="fitness_goal" class="form-control"><option value=""></option>{% for goal in goals %}<option value="{{ goal | e }}">{{ _(goal) }}</option>{% endfor %}</select></label>
+			</div>
+			<h4>{{ _("Emergency contact") }}</h4>
+			<div class="gp-web__grid">
+				<label>{{ _("Name") }}<input name="emergency_contact_name" class="form-control" maxlength="100"></label>
+				<label>{{ _("Phone") }}<input name="emergency_contact_phone" type="tel" class="form-control" maxlength="30"></label>
+			</div>
+		</div>
+		<div class="gp-card">
+			<h3>3. {{ _("Health questions") }}</h3>
+			<p class="gp-web__muted">{{ _("Tick any that apply. Only our managers and trainers see your answers; a 'yes' means we'll ask for a note from your doctor before you train.") }}</p>
+			{% for field, label in parq %}
+			<label class="gp-check"><input type="checkbox" name="{{ field }}"> {{ label }}</label>
+			{% endfor %}
+		</div>
+		<div class="gp-card">
+			<h3>4. {{ _("Terms and waiver") }}</h3>
+			<div class="gp-waiver">{{ waiver or "" }}</div>
+			<label>{{ _("Type your full name to accept") }}<input name="waiver_name" class="form-control" maxlength="120" required></label>
+			<label class="gp-check"><input type="checkbox" name="marketing_opt_in" checked> {{ _("Send me offers, tips and news (you can stop any time)") }}</label>
+			<div class="gp-join__total"></div>
+			<button type="submit" class="btn btn-primary btn-lg">{{ _("Join") }}</button>
+		</div>
+	</form>
+	<div class="gp-card gp-join__done" style="display:none"></div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if not closed and plans %}
+{%- set messages = {"total": _("Total today: {0}"), "free": _("Nothing to pay"), "check_email": _("We've emailed you a link to set your password for your member area."), "pay": _("Pay at the front desk on your first visit."), "portal": _("Go to My Gym")} -%}
+<script>
+frappe.ready(() => {
+	const T = {{ messages | tojson }};
+	const form = document.querySelector(".gp-join__form");
+	const done = document.querySelector(".gp-join__done");
+	const promoResult = document.querySelector(".gp-promo-result");
+	let promo = null;
+	const fmt = (v) => (window.format_currency ? format_currency(v) : Number(v).toFixed(2));
+	const plan = () => form.querySelector("input[name=plan]:checked");
+	const refreshTotal = () => {
+		const p = plan();
+		if (!p) return;
+		const price = Number(p.dataset.price || 0);
+		const fee = promo && promo.waive_joining_fee ? 0 : Number(p.dataset.fee || 0);
+		const total = Math.max(price - (promo ? promo.discount : 0), 0) + fee;
+		form.querySelector(".gp-join__total").textContent = total > 0 ? T.total.replace("{0}", fmt(total)) : T.free;
+	};
+	const checkPromo = () => {
+		const code = form.elements.promo_code.value.trim();
+		promo = null;
+		promoResult.textContent = "";
+		if (!code || !plan()) return refreshTotal();
+		frappe.call({
+			method: "gym_pulse.member_api.check_promo",
+			args: { code, plan: plan().value },
+			callback(r) {
+				const res = r.message || {};
+				promo = res.valid ? res : null;
+				promoResult.textContent = res.message || "";
+				promoResult.className = "gp-promo-result gp-small " + (res.valid ? "text-success" : "text-danger");
+				refreshTotal();
+			},
+		});
+	};
+	form.querySelectorAll("input[name=plan]").forEach((el) => el.addEventListener("change", () => (form.elements.promo_code.value ? checkPromo() : refreshTotal())));
+	document.querySelector(".gp-promo-check").addEventListener("click", checkPromo);
+	refreshTotal();
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		const v = (n) => (form.elements[n] ? form.elements[n].value : "");
+		const parq = {{ parq_fields | tojson }}.map((f) => (form.elements[f].checked ? 1 : 0));
+		frappe.call({
+			method: "gym_pulse.member_api.join",
+			type: "POST",
+			freeze: true,
+			args: {
+				plan: plan() ? plan().value : "",
+				first_name: v("first_name"),
+				last_name: v("last_name"),
+				email: v("email"),
+				mobile: v("mobile"),
+				date_of_birth: v("date_of_birth"),
+				gender: v("gender"),
+				start_date: v("start_date"),
+				emergency_contact_name: v("emergency_contact_name"),
+				emergency_contact_phone: v("emergency_contact_phone"),
+				promo_code: promo ? promo.code : "",
+				waiver_name: v("waiver_name"),
+				parq: JSON.stringify(parq),
+				marketing_opt_in: form.elements.marketing_opt_in.checked ? 1 : 0,
+				fitness_goal: v("fitness_goal"),
+			},
+			callback(r) {
+				if (!r.message) return;
+				const res = r.message;
+				form.style.display = "none";
+				done.style.display = "block";
+				done.innerHTML = `<h3>${frappe.utils.escape_html(res.message)}</h3>
+					${res.amount_due > 0 ? `<p>${T.pay}</p>` : ""}
+					${res.has_login ? `<p>${T.check_email}</p>` : ""}`;
+				window.scrollTo(0, 0);
+			},
+		});
+	});
+});
+</script>
+{% endif %}
+{% endblock %}

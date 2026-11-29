@@ -1,0 +1,513 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-10 10:00:00.000000",
+ "default_print_format": "GymPulse Body Assessment",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "member",
+  "member_name",
+  "assessment_date",
+  "column_break_1",
+  "trainer",
+  "gender",
+  "age",
+  "column_break_2",
+  "shared_with_member",
+  "next_assessment_date",
+  "section_break_3",
+  "height_cm",
+  "weight_kg",
+  "body_fat_percent",
+  "column_break_4",
+  "muscle_mass_kg",
+  "visceral_fat",
+  "body_water_percent",
+  "column_break_5",
+  "bmi",
+  "bmi_category",
+  "fat_mass_kg",
+  "lean_mass_kg",
+  "bmr",
+  "section_break_6",
+  "chest_cm",
+  "waist_cm",
+  "hip_cm",
+  "column_break_7",
+  "arm_cm",
+  "thigh_cm",
+  "waist_hip_ratio",
+  "section_break_8",
+  "resting_heart_rate",
+  "column_break_9",
+  "systolic_bp",
+  "diastolic_bp",
+  "column_break_10",
+  "blood_pressure_category",
+  "section_break_11",
+  "pushups",
+  "squats",
+  "column_break_12",
+  "plank_seconds",
+  "sit_and_reach_cm",
+  "column_break_13",
+  "vo2_max",
+  "section_break_14",
+  "previous_assessment",
+  "weight_change",
+  "column_break_15",
+  "body_fat_change",
+  "waist_change",
+  "column_break_16",
+  "target_weight",
+  "to_target_kg",
+  "section_break_17",
+  "photo_front",
+  "column_break_18",
+  "photo_side",
+  "column_break_19",
+  "photo_back",
+  "section_break_20",
+  "trainer_notes"
+ ],
+ "fields": [
+  {
+   "default": "GBA-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "GBA-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "member",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Member",
+   "options": "Gym Member",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "member.full_name",
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Member Name",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "assessment_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trainer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assessed By",
+   "options": "Gym Trainer"
+  },
+  {
+   "fetch_from": "member.gender",
+   "fieldname": "gender",
+   "fieldtype": "Data",
+   "label": "Gender",
+   "read_only": 1
+  },
+  {
+   "fieldname": "age",
+   "fieldtype": "Int",
+   "label": "Age",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "shared_with_member",
+   "fieldtype": "Check",
+   "label": "Show on the Member's Page"
+  },
+  {
+   "fieldname": "next_assessment_date",
+   "fieldtype": "Date",
+   "label": "Next Assessment"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Body Composition"
+  },
+  {
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "label": "Height (cm)",
+   "precision": "1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Weight (kg)",
+   "precision": "1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "body_fat_percent",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Body Fat (%)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "muscle_mass_kg",
+   "fieldtype": "Float",
+   "label": "Muscle Mass (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "visceral_fat",
+   "fieldtype": "Int",
+   "label": "Visceral Fat (Rating)"
+  },
+  {
+   "fieldname": "body_water_percent",
+   "fieldtype": "Float",
+   "label": "Body Water (%)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "bmi",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "BMI",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bmi_category",
+   "fieldtype": "Data",
+   "label": "BMI Category",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fat_mass_kg",
+   "fieldtype": "Float",
+   "label": "Fat Mass (kg)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lean_mass_kg",
+   "fieldtype": "Float",
+   "label": "Lean Mass (kg)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bmr",
+   "fieldtype": "Int",
+   "label": "Resting Energy (kcal/day)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Measurements (cm)"
+  },
+  {
+   "fieldname": "chest_cm",
+   "fieldtype": "Float",
+   "label": "Chest",
+   "precision": "1"
+  },
+  {
+   "fieldname": "waist_cm",
+   "fieldtype": "Float",
+   "label": "Waist",
+   "precision": "1"
+  },
+  {
+   "fieldname": "hip_cm",
+   "fieldtype": "Float",
+   "label": "Hips",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "arm_cm",
+   "fieldtype": "Float",
+   "label": "Arm",
+   "precision": "1"
+  },
+  {
+   "fieldname": "thigh_cm",
+   "fieldtype": "Float",
+   "label": "Thigh",
+   "precision": "1"
+  },
+  {
+   "fieldname": "waist_hip_ratio",
+   "fieldtype": "Float",
+   "label": "Waist-to-Hip Ratio",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Heart and Blood Pressure"
+  },
+  {
+   "fieldname": "resting_heart_rate",
+   "fieldtype": "Int",
+   "label": "Resting Heart Rate (bpm)"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "systolic_bp",
+   "fieldtype": "Int",
+   "label": "Blood Pressure: Systolic"
+  },
+  {
+   "fieldname": "diastolic_bp",
+   "fieldtype": "Int",
+   "label": "Blood Pressure: Diastolic"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "blood_pressure_category",
+   "fieldtype": "Data",
+   "label": "Blood Pressure",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Fitness Tests"
+  },
+  {
+   "fieldname": "pushups",
+   "fieldtype": "Int",
+   "label": "Push-ups in 1 Minute"
+  },
+  {
+   "fieldname": "squats",
+   "fieldtype": "Int",
+   "label": "Squats in 1 Minute"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plank_seconds",
+   "fieldtype": "Int",
+   "label": "Plank (Seconds)"
+  },
+  {
+   "fieldname": "sit_and_reach_cm",
+   "fieldtype": "Float",
+   "label": "Sit and Reach (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vo2_max",
+   "fieldtype": "Float",
+   "label": "VO2 Max (Estimated)",
+   "precision": "1"
+  },
+  {
+   "description": "Compared with the member's previous assessment.",
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "previous_assessment",
+   "fieldtype": "Link",
+   "label": "Previous Assessment",
+   "no_copy": 1,
+   "options": "Gym Body Assessment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weight_change",
+   "fieldtype": "Float",
+   "label": "Weight Change (kg)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "body_fat_change",
+   "fieldtype": "Float",
+   "label": "Body Fat Change (Points)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waist_change",
+   "fieldtype": "Float",
+   "label": "Waist Change (cm)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "member.target_weight",
+   "fieldname": "target_weight",
+   "fieldtype": "Float",
+   "label": "Target Weight (kg)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "to_target_kg",
+   "fieldtype": "Float",
+   "label": "Still to Go (kg)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Photos"
+  },
+  {
+   "fieldname": "photo_front",
+   "fieldtype": "Attach Image",
+   "label": "Front"
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "photo_side",
+   "fieldtype": "Attach Image",
+   "label": "Side"
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "photo_back",
+   "fieldtype": "Attach Image",
+   "label": "Back"
+  },
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "trainer_notes",
+   "fieldtype": "Small Text",
+   "label": "Trainer's Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Coaching",
+ "name": "Gym Body Assessment",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gym Trainer",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "assessment_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "member_name",
+ "track_changes": 1
+}
