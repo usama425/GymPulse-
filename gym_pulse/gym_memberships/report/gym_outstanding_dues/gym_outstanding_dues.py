@@ -118,7 +118,7 @@ def execute(filters=None):
 		{"label": _("Outstanding"), "fieldname": "outstanding", "fieldtype": "Currency", "width": 120},
 	]
 	labels = [_(label) for _limit, label in BUCKETS]
-	totals = {label: 0.0 for label in labels}
+	totals = dict.fromkeys(labels, 0.0)
 	for row in data:
 		totals[row["aging"]] = totals.get(row["aging"], 0) + row["outstanding"]
 	chart = {
