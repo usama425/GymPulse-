@@ -58,20 +58,20 @@ def open_dues(member: str) -> list[dict]:
 	"""The member's submitted memberships and training packages with something left to pay, oldest first."""
 	dues = []
 	for doctype in PAYABLE:
-		for row in frappe.get_all(
-			doctype,
-			filters={"member": member, "docstatus": 1, "outstanding_amount": (">", 0)},
-			fields=["name", "start_date", "outstanding_amount"],
-		):
-			dues.append(
-				{
-					"reference_doctype": doctype,
-					"reference_name": row.name,
-					"description": describe(doctype, row.name),
-					"outstanding_amount": flt(row.outstanding_amount),
-					"date": row.start_date,
-				}
+		dues.extend(
+			{
+				"reference_doctype": doctype,
+				"reference_name": row.name,
+				"description": describe(doctype, row.name),
+				"outstanding_amount": flt(row.outstanding_amount),
+				"date": row.start_date,
+			}
+			for row in frappe.get_all(
+				doctype,
+				filters={"member": member, "docstatus": 1, "outstanding_amount": (">", 0)},
+				fields=["name", "start_date", "outstanding_amount"],
 			)
+		)
 	return sorted(dues, key=lambda d: (str(d["date"]), d["reference_name"]))
 
 
