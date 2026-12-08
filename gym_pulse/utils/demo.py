@@ -299,7 +299,7 @@ def _schedules(trainers: dict):
 				"capacity": capacity,
 				"valid_from": add_days(nowdate(), -HISTORY_DAYS),
 				"is_active": 0,  # sessions are created after the history is in place
-				**{day: 1 for day in days},
+				**dict.fromkeys(days, 1),
 			}
 		)
 		doc.insert(ignore_permissions=True)
