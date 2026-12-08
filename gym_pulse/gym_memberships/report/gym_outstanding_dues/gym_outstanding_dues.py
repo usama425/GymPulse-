@@ -61,33 +61,33 @@ def execute(filters=None):
 			}
 		)
 	if not filters.branch:
-		for row in frappe.get_all(
-			"Gym PT Subscription",
-			filters={"docstatus": 1, "outstanding_amount": (">", 0)},
-			fields=[
-				"name",
-				"member",
-				"member_name",
-				"package",
-				"start_date",
-				"grand_total",
-				"paid_amount",
-				"outstanding_amount",
-			],
-		):
-			data.append(
-				{
-					"reference_doctype": "Gym PT Subscription",
-					"reference_name": row.name,
-					"member": row.member,
-					"member_name": row.member_name,
-					"description": row.package,
-					"due_date": row.start_date,
-					"total": flt(row.grand_total),
-					"paid": flt(row.paid_amount),
-					"outstanding": flt(row.outstanding_amount),
-				}
+		data.extend(
+			{
+				"reference_doctype": "Gym PT Subscription",
+				"reference_name": row.name,
+				"member": row.member,
+				"member_name": row.member_name,
+				"description": row.package,
+				"due_date": row.start_date,
+				"total": flt(row.grand_total),
+				"paid": flt(row.paid_amount),
+				"outstanding": flt(row.outstanding_amount),
+			}
+			for row in frappe.get_all(
+				"Gym PT Subscription",
+				filters={"docstatus": 1, "outstanding_amount": (">", 0)},
+				fields=[
+					"name",
+					"member",
+					"member_name",
+					"package",
+					"start_date",
+					"grand_total",
+					"paid_amount",
+					"outstanding_amount",
+				],
 			)
+		)
 	for row in data:
 		row["days_overdue"] = max(date_diff(as_on, row["due_date"]), 0)
 		row["aging"] = _(bucket(date_diff(as_on, row["due_date"])))
