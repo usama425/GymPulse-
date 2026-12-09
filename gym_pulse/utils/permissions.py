@@ -83,7 +83,7 @@ def _own_trainer_condition(doctype: str, user):
 	trainer = trainer_for_user(user)
 	if not trainer:
 		return "1=0"
-	return "`tab{0}`.`trainer` = {1}".format(doctype, frappe.db.escape(trainer))
+	return f"`tab{doctype}`.`trainer` = {frappe.db.escape(trainer)}"
 
 
 def pt_session_query(user=None, doctype=None):
