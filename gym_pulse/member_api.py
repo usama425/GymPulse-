@@ -60,7 +60,7 @@ def public_plans() -> list[dict]:
 			)
 		)
 		plan.access_hours = (
-			"{0} - {1}".format(calc.short_time(plan.access_from), calc.short_time(plan.access_to))
+			f"{calc.short_time(plan.access_from)} - {calc.short_time(plan.access_to)}"
 			if plan.access_from
 			else None
 		)
