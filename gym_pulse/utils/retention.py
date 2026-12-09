@@ -179,7 +179,7 @@ def membership_periods(
 	if not include_trials:
 		trials = frappe.get_all("Gym Membership Plan", filters={"is_trial": 1}, pluck="name")
 		if trials:
-			filters["plan"] = ("not in", trials) if not plan else plan
+			filters["plan"] = plan or ("not in", trials)
 	periods = defaultdict(list)
 	for row in frappe.get_all("Gym Membership", filters=filters, fields=["member", "start_date", "end_date"]):
 		if row.end_date and getdate(row.end_date) >= getdate(row.start_date):

@@ -760,9 +760,13 @@ def timetable(
 	start = getdate(start or nowdate())
 	days = min(max(cint(days) or 7, 1), 31)
 	filters = {"session_date": ("between", (start, add_days(start, days - 1)))}
-	for field, value in (("branch", branch), ("class_type", class_type), ("trainer", trainer)):
-		if value:
-			filters[field] = value
+	filters.update(
+		{
+			field: value
+			for field, value in (("branch", branch), ("class_type", class_type), ("trainer", trainer))
+			if value
+		}
+	)
 	if not include_cancelled:
 		filters["status"] = ("!=", "Cancelled")
 	sessions = frappe.get_all(SESSION, filters=filters, fields=SESSION_FIELDS, order_by="starts_at asc")

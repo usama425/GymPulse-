@@ -356,17 +356,17 @@ class TestCoaching(FrappeTestCase):
 
 class TestRetention(FrappeTestCase):
 	def test_churn_risk(self):
-		args = dict(
-			member_days=200,
-			visits_recent=8,
-			visits_before=8,
-			days_left=60,
-			renewed=False,
-			auto_renew=False,
-			frozen=False,
-			overdue=False,
-			no_shows=0,
-		)
+		args = {
+			"member_days": 200,
+			"visits_recent": 8,
+			"visits_before": 8,
+			"days_left": 60,
+			"renewed": False,
+			"auto_renew": False,
+			"frozen": False,
+			"overdue": False,
+			"no_shows": 0,
+		}
 		self.assertEqual(churn_risk(days_since_visit=1, **args)[1], "Low")
 		self.assertEqual(churn_risk(days_since_visit=12, **args)[1], "Medium")
 		score, level, reasons = churn_risk(
