@@ -151,7 +151,7 @@ def validate_pt_session(doc):
 		and before.subscription == doc.subscription
 	)
 	if counts_now and not counted_before:
-		if sub.status not in ("Active",):
+		if sub.status != "Active":
 			frappe.throw(_("Package {0} is {1}.").format(doc.subscription, _(sub.status)))
 		if not getdate(sub.start_date) <= getdate(doc.session_date) <= getdate(sub.expiry_date):
 			frappe.throw(
