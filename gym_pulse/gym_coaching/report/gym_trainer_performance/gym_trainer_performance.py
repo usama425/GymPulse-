@@ -5,7 +5,7 @@ from collections import defaultdict
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, cint, flt, get_first_day, getdate, nowdate
+from frappe.utils import cint, flt, get_first_day, getdate, nowdate
 
 from gym_pulse.utils import calculations as calc
 
