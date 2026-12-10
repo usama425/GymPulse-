@@ -2,7 +2,10 @@
 
 from datetime import date, datetime, time, timedelta
 
-from frappe.tests.utils import FrappeTestCase
+try:
+	from frappe.tests import UnitTestCase
+except ImportError:  # Frappe 14 and 15
+	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 
 from gym_pulse.utils.calculations import (
 	allocate_oldest_first,
@@ -79,7 +82,7 @@ def ctx(**overrides):
 	return base
 
 
-class TestMoneyAndDates(FrappeTestCase):
+class TestMoneyAndDates(UnitTestCase):
 	def test_money_rounds_half_up(self):
 		self.assertEqual(money(2.675), 2.68)
 		self.assertEqual(money(None), 0.0)
@@ -100,7 +103,7 @@ class TestMoneyAndDates(FrappeTestCase):
 		self.assertEqual(parse_day_list(""), [])
 
 
-class TestPricing(FrappeTestCase):
+class TestPricing(UnitTestCase):
 	def test_tax_inclusive_and_exclusive(self):
 		self.assertEqual(split_tax(115, 15, True), (15.0, 100.0, 115.0))
 		self.assertEqual(split_tax(100, 15, False), (15.0, 100.0, 115.0))
@@ -131,7 +134,7 @@ class TestPricing(FrappeTestCase):
 		self.assertEqual(allocate_oldest_first(100, [("a", 60), ("b", 70)]), [("a", 60.0), ("b", 40.0)])
 
 
-class TestMemberships(FrappeTestCase):
+class TestMemberships(UnitTestCase):
 	def test_status(self):
 		start, end = date(2026, 3, 1), date(2026, 3, 31)
 		self.assertEqual(membership_status(1, start, end, date(2026, 2, 20)), "Scheduled")
@@ -170,7 +173,7 @@ class TestMemberships(FrappeTestCase):
 		)
 
 
-class TestFreezes(FrappeTestCase):
+class TestFreezes(UnitTestCase):
 	plan = {"allow_freeze": 1, "max_freezes": 2, "min_freeze_days": 7, "max_freeze_days": 30}
 
 	def problems(self, first, last, earlier=(), status="Active"):
@@ -218,7 +221,7 @@ class TestFreezes(FrappeTestCase):
 		self.assertEqual(freeze_status(1, date(2026, 3, 1), date(2026, 3, 5), D), "Completed")
 
 
-class TestCheckIn(FrappeTestCase):
+class TestCheckIn(UnitTestCase):
 	def code(self, **overrides):
 		return check_in_decision(ctx(**overrides))["code"]
 
@@ -292,7 +295,7 @@ class TestCheckIn(FrappeTestCase):
 		self.assertFalse(door_token_valid("other", "DT", None, token, now, 30))
 
 
-class TestClasses(FrappeTestCase):
+class TestClasses(UnitTestCase):
 	def test_schedule_dates(self):
 		days = schedule_dates(
 			["Monday", "Wednesday"], date(2026, 3, 1), None, D, date(2026, 3, 20), [date(2026, 3, 16)]
@@ -329,7 +332,7 @@ class TestClasses(FrappeTestCase):
 		self.assertIsNone(booking_ban_until(strikes, D, 0, 30, 7))
 
 
-class TestCoaching(FrappeTestCase):
+class TestCoaching(UnitTestCase):
 	def test_trainer_hours(self):
 		rows = [("Tuesday", "07:00", "12:00")]
 		self.assertTrue(trainer_available(rows, D, "08:00", "09:00"))
@@ -354,7 +357,7 @@ class TestCoaching(FrappeTestCase):
 		self.assertEqual(blood_pressure_category(150, 95), "High (Stage 2)")
 
 
-class TestRetention(FrappeTestCase):
+class TestRetention(UnitTestCase):
 	def test_churn_risk(self):
 		args = {
 			"member_days": 200,
