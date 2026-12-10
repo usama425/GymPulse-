@@ -1,4 +1,3 @@
-import frappe
 from frappe import _
 
 from gym_pulse.member_api import public_plans
