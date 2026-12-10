@@ -7,32 +7,44 @@ try:
 except ImportError:  # Frappe 14 and 15
 	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 
+from typing import ClassVar
+
 from gym_pulse.utils.calculations import (
 	allocate_oldest_first,
 	blood_pressure_category,
 	bmi,
 	bmi_category,
 	bmr,
+	body_composition,
 	booking_ban_until,
 	booking_outcome,
 	booking_window_problem,
+	branch_allowed,
 	can_promote_waitlist,
 	cancellation_outcome,
+	change,
 	check_in_alerts,
 	check_in_decision,
 	churn_by_month,
 	churn_risk,
 	door_token,
 	door_token_valid,
+	door_window,
 	freeze_problems,
 	freeze_status,
 	freeze_window,
+	frozen_until,
+	hour_label,
+	is_downgrade,
+	is_frozen_on,
 	is_open,
+	is_repeat_scan,
 	member_status,
 	membership_amounts,
 	membership_status,
 	merge_intervals,
 	money,
+	month_bounds,
 	next_opening,
 	parse_day_list,
 	parse_scan,
@@ -41,6 +53,7 @@ from gym_pulse.utils.calculations import (
 	promo_discount,
 	pt_pay,
 	pt_subscription_status,
+	ratio,
 	reminder_due,
 	renewal_start,
 	schedule_dates,
@@ -50,6 +63,7 @@ from gym_pulse.utils.calculations import (
 	trainer_available,
 	weekly_streak,
 	within_access_hours,
+	zone_allowed,
 )
 
 D = date(2026, 3, 10)  # a Tuesday
@@ -401,3 +415,46 @@ class TestRetention(UnitTestCase):
 		self.assertEqual(weekly_streak(visits, D), 3)
 		self.assertEqual(weekly_streak([D - timedelta(days=7)], D), 1)
 		self.assertEqual(weekly_streak([], D), 0)
+
+
+class TestAccessAndProgress(UnitTestCase):
+	WINDOWS: ClassVar[list] = [(date(2026, 3, 1), date(2026, 3, 15)), (date(2026, 3, 10), date(2026, 3, 31))]
+
+	def test_month_bounds(self):
+		self.assertEqual(month_bounds(date(2028, 2, 10)), (date(2028, 2, 1), date(2028, 2, 29)))
+
+	def test_downgrade(self):
+		self.assertTrue(is_downgrade(100, 80))
+		self.assertFalse(is_downgrade(100, 100))
+
+	def test_freeze_windows(self):
+		self.assertTrue(is_frozen_on(date(2026, 3, 12), self.WINDOWS))
+		self.assertFalse(is_frozen_on(date(2026, 4, 1), self.WINDOWS))
+		self.assertEqual(frozen_until(date(2026, 3, 12), self.WINDOWS), date(2026, 3, 31))
+		self.assertIsNone(frozen_until(date(2026, 2, 1), self.WINDOWS))
+
+	def test_branch_and_zone_rules(self):
+		self.assertTrue(branch_allowed({"all_branches": 1}, "North"))
+		self.assertTrue(branch_allowed({"branches": ["North"]}, "North"))
+		self.assertFalse(branch_allowed({"branches": ["South"]}, "North"))
+		self.assertTrue(zone_allowed({}, None, False))
+		self.assertTrue(zone_allowed({}, "Pool", True))
+		self.assertTrue(zone_allowed({"extra_zones": ["Pool"]}, "Pool", False))
+		self.assertFalse(zone_allowed({}, "Pool", False))
+
+	def test_repeat_scans_and_door_codes(self):
+		last = datetime(2026, 5, 1, 7, 0)
+		self.assertTrue(is_repeat_scan(last, datetime(2026, 5, 1, 7, 4), 5))
+		self.assertFalse(is_repeat_scan(last, datetime(2026, 5, 1, 7, 6), 5))
+		self.assertFalse(is_repeat_scan(None, last, 5))
+		self.assertEqual(door_window(95, 30), 3)
+		self.assertEqual(door_window(95, 1), 19)  # rotation is at least 5 seconds
+
+	def test_body_and_progress_figures(self):
+		self.assertEqual(body_composition(80, 25), (20.0, 60.0))
+		self.assertEqual(body_composition(80, None), (None, None))
+		self.assertEqual(ratio(3, 4), 0.75)
+		self.assertIsNone(ratio(3, 0))
+		self.assertEqual(change(78.4, 80), -1.6)
+		self.assertIsNone(change(None, 80))
+		self.assertEqual(hour_label(7), "07:00")
