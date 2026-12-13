@@ -337,7 +337,7 @@ def member_summary(member: str) -> dict:
 		"freeze_notice": cint(settings.freeze_notice_days),
 		"can_renew": can_renew,
 		"renewal_plans": plan_names,
-		"assessments": [a for a in _assessments(member)],
+		"assessments": list(_assessments(member)),
 		"workout": _active_workout(member),
 		"ban": classes.booking_ban(member),
 	}
