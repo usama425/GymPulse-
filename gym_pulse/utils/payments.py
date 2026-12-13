@@ -47,11 +47,11 @@ def refresh_paid(doctype: str, name: str):
 def describe(doctype: str, name: str) -> str:
 	if doctype == "Gym Membership":
 		values = frappe.db.get_value(doctype, name, ["plan", "start_date", "end_date"], as_dict=True)
-		return "{0} ({1} - {2})".format(
+		return "{} ({} - {})".format(
 			values.plan, frappe.format(values.start_date, "Date"), frappe.format(values.end_date, "Date")
 		)
 	values = frappe.db.get_value(doctype, name, ["package", "start_date"], as_dict=True)
-	return "{0} ({1})".format(values.package, frappe.format(values.start_date, "Date"))
+	return "{} ({})".format(values.package, frappe.format(values.start_date, "Date"))
 
 
 def open_dues(member: str) -> list[dict]:
