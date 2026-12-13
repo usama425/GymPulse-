@@ -28,7 +28,7 @@ def session_times(doc):
 	doc.end_time = calc.add_minutes(doc.start_time, doc.duration)
 	doc.starts_at = calc.combine(doc.session_date, doc.start_time)
 	doc.ends_at = doc.starts_at + timedelta(minutes=cint(doc.duration))
-	doc.title = "{0} {1} {2}".format(
+	doc.title = "{} {} {}".format(
 		doc.class_type, getdate(doc.session_date).strftime("%d %b"), calc.short_time(doc.start_time)
 	)
 

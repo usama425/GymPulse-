@@ -60,7 +60,7 @@ class GymClassSchedule(Document):
 			"Saturday": "Sat",
 			"Sunday": "Sun",
 		}
-		self.title = "{0} · {1} · {2}".format(
+		self.title = "{} · {} · {}".format(
 			self.class_type, " ".join(_(short[d]) for d in days), calc.short_time(self.start_time)
 		)
 
