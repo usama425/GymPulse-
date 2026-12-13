@@ -8,7 +8,7 @@ from frappe import _
 
 def _value(value):
 	if isinstance(value, datetime):
-		return "{0} {1}".format(frappe.format(value.date(), "Date"), value.strftime("%H:%M"))
+		return "{} {}".format(frappe.format(value.date(), "Date"), value.strftime("%H:%M"))
 	if isinstance(value, date):
 		return frappe.format(value, "Date")
 	if isinstance(value, float):

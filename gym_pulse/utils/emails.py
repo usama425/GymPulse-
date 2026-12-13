@@ -129,7 +129,7 @@ def send_booking_email(booking, event: str, note: str | None = None) -> bool:
 		["class_type", "session_date", "start_time", "end_time", "trainer_name", "studio", "branch"],
 		as_dict=True,
 	)
-	title = "{0} · {1} {2}".format(
+	title = "{} · {} {}".format(
 		session.class_type, frappe.format(session.session_date, "Date"), calc.short_time(session.start_time)
 	)
 	return _send(

@@ -54,7 +54,7 @@ def public_plans() -> list[dict]:
 		plan.length = (
 			_("{0} visits within {1} days").format(plan.visits_included, plan.validity_days)
 			if plan.plan_type == "Visit Pack"
-			else "{0} {1}".format(
+			else "{} {}".format(
 				plan.duration_value,
 				_(plan.duration_unit if cint(plan.duration_value) != 1 else plan.duration_unit[:-1]).lower(),
 			)
